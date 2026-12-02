@@ -2,141 +2,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yousuf Quran Academy | Online Quran Classes for UK, USA & Canada</title>
-<meta name="description" content="Live one-on-one online Quran classes: Noorani Qaida, Nazira Quran and Hifz. Certified teachers with 30+ years of experience. Book a free trial class.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yousuf Quran Academy | Online Quran Classes Worldwide</title>
+<meta name="description" content="Live one-on-one online Quran classes for every age: Noorani Qaida (reading foundation), Nazira (Quran recitation) and Hifz (memorization). Students in the UK, USA, Canada, Australia and worldwide. Free trial class.">
 <link rel="canonical" href="https://yousufquranacademy.com/">
-<meta property="og:title" content="Yousuf Quran Academy | Online Quran Classes">
-<meta property="og:description" content="One-on-one live Quran classes for children and adults in the UK, USA and Canada. Free trial class.">
+<link rel="icon" href="images/logo.png">
+<meta property="og:title" content="Yousuf Quran Academy | Online Quran Classes Worldwide">
+<meta property="og:description" content="One-on-one live Quran classes for children and adults worldwide. Book a free trial class.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yousufquranacademy.com/">
+<meta property="og:image" content="https://yousufquranacademy.com/images/logo.png">
 <meta name="theme-color" content="#0b3d2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Yousuf Quran Academy","url":"https://yousufquranacademy.com","description":"Online one-on-one Quran classes: Noorani Qaida, Nazira and Hifz.","areaServed":["United Kingdom","United States","Canada"]}
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Yousuf Quran Academy","url":"https://yousufquranacademy.com","logo":"https://yousufquranacademy.com/images/logo.png","description":"Online one-on-one Quran classes: Noorani Qaida, Nazira recitation and Hifz memorization, for students worldwide.","areaServed":["United Kingdom","United States","Canada","Australia","Worldwide"]}
 </script>
 <style>
 :root{--green:#0b3d2e;--green2:#14573f;--gold:#c9a24b;--gold2:#e6c778;--cream:#fbf7ee;--ink:#17261f;--muted:#5b6b62;--card:#fff;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;-webkit-text-size-adjust:100%}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15;color:var(--green)}
-h2{font-size:clamp(2rem,4vw,2.9rem)}
+h2{font-size:clamp(1.9rem,4vw,2.9rem)}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px;width:100%}
 .ar{font-family:Amiri,serif}
-section{padding:84px 0;position:relative}
 .eyebrow{display:inline-block;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:600;margin-bottom:10px}
-.center{text-align:center}.sub{max-width:640px;margin:12px auto 0;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.25s}
+.center{text-align:center}.sub{max-width:660px;margin:12px auto 0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;border:0;cursor:pointer;font-size:1rem;transition:.25s;font-family:inherit}
 .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2108;box-shadow:0 8px 24px rgba(201,162,75,.35)}
 .btn-gold:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(201,162,75,.5)}
-.btn-line{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent}
-.btn-line:hover{background:rgba(255,255,255,.12)}
+.btn-line{border:2px solid var(--gold2);color:#fff;background:rgba(7,42,32,.82);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.btn-line:hover{background:rgba(20,87,63,.92);color:var(--gold2)}
 .btn-green{background:var(--green);color:#fff}.btn-green:hover{background:var(--green2)}
 
+/* ===== SECTIONS: full-screen, snapping one by one ===== */
+section,.hero{scroll-snap-align:start;scroll-snap-stop:normal}
+section{display:flex;align-items:center;padding:96px 0 56px;position:relative}
+@media(min-width:901px){section{min-height:100svh}}
+footer{scroll-snap-align:end}
+
 /* NAV */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:14px 0}
-nav.solid{background:rgba(11,61,46,.96);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2);padding:8px 0}
-.nav-in{display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;color:#fff}
-.logo b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.02em}
-.logo small{display:block;font-size:.66rem;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase;margin-top:-4px}
-.links{display:flex;gap:26px;align-items:center}
+#nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:12px 0}
+#nav.solid{background:rgba(11,61,46,.97);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2);padding:7px 0}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;min-width:0}
+.logo-mark{position:relative;width:70px;height:58px;flex:none;background:transparent;border:0;overflow:hidden}
+.logo-mark img{position:absolute;max-width:none;width:230%;height:auto;left:50%;top:-4%;transform:translateX(-50%);mix-blend-mode:screen}
+.logo-mark .fb{display:none;position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+.logo-mark.nologo{background:var(--green)}.logo-mark.nologo .fb{display:block}
+.logo b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;letter-spacing:.02em;line-height:1.1}
+.logo small{display:block;font-size:.64rem;letter-spacing:.2em;color:var(--gold2);text-transform:uppercase}
+.links{display:flex;gap:18px;align-items:center}
 .links a{color:#f1ead6;font-size:.93rem;font-weight:500}.links a:hover{color:var(--gold2)}
-.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}
+.links a.btn{color:#2a2108}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.9rem;cursor:pointer;line-height:1;padding:4px 8px}
+
+/* SIDE DOTS (desktop) */
+.dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:40;display:none;flex-direction:column;gap:13px}
+@media(min-width:1100px){.dots{display:flex}}
+.dots a{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.2);display:block;position:relative;transition:.25s}
+.dots a.on{background:var(--gold);transform:scale(1.35)}
+.dots a span{position:absolute;right:22px;top:50%;transform:translateY(-50%);background:var(--green);color:#fff;font-size:.72rem;padding:3px 10px;border-radius:99px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover span{opacity:1}
 
 /* HERO */
-.hero{min-height:100vh;background:radial-gradient(ellipse at 70% 20%,#1a6a4c 0%,var(--green) 55%,#072a20 100%);color:#fff;display:flex;align-items:center;padding:120px 0 150px;overflow:hidden}
+.hero{min-height:100svh;background:radial-gradient(ellipse at 70% 20%,#1a6a4c 0%,var(--green) 55%,#072a20 100%);color:#fff;display:flex;align-items:center;padding:110px 0 210px;overflow:hidden;position:relative}
 .hero .geo{position:absolute;inset:0;opacity:.09;width:100%;height:100%}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:2}
-.hero h1{color:#fff;font-size:clamp(2.5rem,5.6vw,4.4rem);margin:12px 0 18px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative;z-index:3}
+.hero h1{color:#fff;font-size:clamp(2.3rem,5.2vw,4.1rem);margin:12px 0 16px}
 .hero h1 em{color:var(--gold2);font-style:normal}
-.hero p.lead{font-size:1.12rem;color:#d9e6df;max-width:540px}
-.bismillah{font-size:clamp(1.7rem,3vw,2.4rem);color:var(--gold2);opacity:0;animation:fade 1.6s .3s forwards}
-.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:30px 0 26px}
-.badges{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem;color:#cfe0d7}
-.badges span::before{content:"✦";color:var(--gold2);margin-right:7px}
+.hero p.lead{font-size:1.08rem;color:#d9e6df;max-width:560px}
+.bismillah{font-size:clamp(1.6rem,3vw,2.3rem);color:var(--gold2);opacity:0;animation:fade 1.6s .3s forwards}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:14px 32px;justify-content:start}
+.stats b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.9rem;color:var(--gold2);line-height:1}
+.stats span{font-size:.78rem;color:#bcd0c6;line-height:1.3;display:block;margin-top:4px}
 .moon-wrap{position:relative;display:grid;place-items:center}
-.moon{width:min(380px,80vw);filter:drop-shadow(0 0 40px rgba(230,199,120,.35));animation:float 7s ease-in-out infinite}
-.star{position:absolute;color:var(--gold2);animation:twinkle 3s infinite ease-in-out}
-.mosque{position:absolute;bottom:0;left:0;width:100%;height:150px;z-index:1}
+.moon{width:min(360px,80vw);filter:drop-shadow(0 0 40px rgba(230,199,120,.35));animation:float 7s ease-in-out infinite}
+.star{position:absolute;color:var(--gold2);animation:twinkle 3s infinite ease-in-out;z-index:2}
+.mosque{position:absolute;bottom:-1px;left:0;width:100%;height:130px;z-index:1;pointer-events:none}
 @keyframes float{50%{transform:translateY(-16px)}}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes fade{to{opacity:1}}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* STRIP */
-.strip{background:var(--green);color:#fff;padding:0;margin-top:-1px}
-.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:30px 22px;text-align:center}
-.strip b{display:block;font-family:'Cormorant Garamond',serif;font-size:2.1rem;color:var(--gold2)}
-.strip span{font-size:.86rem;color:#bcd0c6}
-
 /* COURSES */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
-.course{background:var(--card);border-radius:var(--r);padding:34px 28px;box-shadow:0 10px 34px rgba(11,61,46,.08);border:1px solid #efe6cf;position:relative;overflow:hidden;transition:.3s}
+#courses{background:linear-gradient(rgba(251,247,238,.95),rgba(251,247,238,.95)),url(images/courses.jpg) center/cover,var(--cream)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
+.course{background:var(--card);border-radius:var(--r);padding:32px 26px;box-shadow:0 10px 34px rgba(11,61,46,.08);border:1px solid #efe6cf;position:relative;overflow:hidden;transition:.3s;display:flex;flex-direction:column}
 .course:hover{transform:translateY(-8px);box-shadow:0 18px 44px rgba(11,61,46,.16)}
-.course::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(var(--gold2),transparent 70%);opacity:.35}
-.course .ico{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;color:var(--gold2);font-size:2rem;margin-bottom:18px}
-.course h3{font-size:1.7rem;margin-bottom:4px}
-.course .arname{font-size:1.4rem;color:var(--gold);margin-bottom:10px}
-.course ul{list-style:none;margin:16px 0 22px}
-.course li{padding:5px 0 5px 24px;position:relative;font-size:.95rem;color:#33463c}
+.course::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(var(--gold2),transparent 70%);opacity:.35;pointer-events:none}
+.course .ico{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;color:var(--gold2);font-size:2rem;margin-bottom:16px}
+.course h3{font-size:1.7rem;margin-bottom:0}
+.course .en{font-weight:600;color:var(--green2);font-size:.95rem;margin:2px 0 4px}
+.course .arname{font-size:1.35rem;color:var(--gold);margin-bottom:10px}
+.course p{font-size:.95rem}
+.course ul{list-style:none;margin:14px 0 20px;flex:1}
+.course li{padding:5px 0 5px 24px;position:relative;font-size:.93rem;color:#33463c}
 .course li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
-.tag{display:inline-block;background:#f3ead0;color:#7a5f17;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.tag{display:inline-block;background:#f3ead0;color:#7a5f17;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:12px;align-self:flex-start}
 
 /* QAIDA DEMO */
-.demo{background:linear-gradient(160deg,var(--green) 0%,#0e4a37 100%);color:#fff;overflow:hidden}
+.demo{background:linear-gradient(160deg,var(--green) 0%,#0e4a37 100%);color:#fff}
 .demo h2{color:#fff}
 .demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-.board{background:#fffaf0;border-radius:24px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:6px solid var(--gold)}
+.board{background:#fffaf0;border-radius:24px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.35);border:6px solid var(--gold);color:var(--ink)}
 .board-title{text-align:center;color:var(--green);font-weight:600;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.L{background:#fff;border:1.5px solid #ecdcae;border-radius:14px;padding:10px 0;text-align:center;cursor:pointer;font-family:Amiri,serif;font-size:2.6rem;color:var(--green);transition:.2s;user-select:none}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:rtl}
+.L{background:#fff;border:1.5px solid #ecdcae;border-radius:14px;padding:8px 0;text-align:center;cursor:pointer;font-family:Amiri,serif;font-size:2.5rem;color:var(--green);transition:.2s;user-select:none;-webkit-tap-highlight-color:transparent}
 .L:hover{background:#f6edcf}
-.L.on{background:var(--green);color:var(--gold2);transform:scale(1.08);box-shadow:0 8px 20px rgba(11,61,46,.4)}
+.L.on{background:var(--green);color:var(--gold2);transform:scale(1.07);box-shadow:0 8px 20px rgba(11,61,46,.4)}
 .L.pulse{animation:pop .6s}
-@keyframes pop{50%{transform:scale(1.18)}}
-.say{margin-top:16px;text-align:center;min-height:56px;color:var(--ink)}
-.say b{font-size:1.2rem;color:var(--green)}
-.play-line{display:flex;gap:10px;justify-content:center;margin-top:10px}
-.play-line .btn{padding:9px 18px;font-size:.88rem}
-.demo ul{list-style:none;margin:22px 0 28px}
-.demo li{padding:9px 0 9px 32px;position:relative;color:#d7e6de}
+@keyframes pop{50%{transform:scale(1.16)}}
+.say{margin-top:14px;text-align:center;min-height:68px}
+.say b{font-size:1.15rem;color:var(--green)}
+.play-line{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.play-line .btn{padding:9px 16px;font-size:.86rem}
+.demo ul{list-style:none;margin:20px 0 26px}
+.demo li{padding:8px 0 8px 32px;position:relative;color:#d7e6de}
 .demo li::before{content:"☪";position:absolute;left:0;color:var(--gold2)}
 
 /* STEPS */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px;position:relative}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
 .step{text-align:center;padding:10px}
-.num{width:78px;height:78px;margin:0 auto 16px;border-radius:50%;background:var(--green);color:var(--gold2);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;position:relative;box-shadow:0 0 0 6px rgba(201,162,75,.22)}
+.num{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;background:var(--green);color:var(--gold2);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;box-shadow:0 0 0 6px rgba(201,162,75,.22)}
 .step h3{font-size:1.3rem;margin-bottom:6px}.step p{font-size:.93rem;color:var(--muted)}
 
 /* ROADMAP */
 .road{background:#f4ecd6}
-.road-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.road-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .rm{background:#fff;border-radius:var(--r);padding:26px;border-top:5px solid var(--gold)}
-.rm h3{font-size:1.45rem;margin-bottom:14px}
+.rm h3{font-size:1.4rem;margin-bottom:2px}
+.rm .en{font-size:.85rem;color:var(--muted);margin-bottom:14px;font-weight:500}
 .rm ol{list-style:none;counter-reset:s}
 .rm li{counter-increment:s;padding:8px 0 8px 40px;position:relative;font-size:.93rem;border-left:2px dashed #dcc98c;margin-left:12px}
 .rm li::before{content:counter(s);position:absolute;left:-14px;top:7px;width:26px;height:26px;border-radius:50%;background:var(--green);color:var(--gold2);font-size:.8rem;display:grid;place-items:center;font-weight:600}
 .rm small{display:block;margin-top:14px;color:var(--muted);font-size:.8rem}
 
-/* VIDEO */
-.video-box{max-width:860px;margin:40px auto 0;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#1a6a4c,#072a20);position:relative;box-shadow:0 20px 60px rgba(11,61,46,.35);border:5px solid var(--gold)}
-.video-box iframe{width:100%;height:100%;border:0}
-.vph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:20px}
-.vph .pb{width:88px;height:88px;border-radius:50%;background:var(--gold);display:grid;place-items:center;margin:0 auto 14px;font-size:2rem;color:var(--green);animation:ring 2s infinite}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(230,199,120,.6)}100%{box-shadow:0 0 0 28px rgba(230,199,120,0)}}
+/* PHOTO BANNER */
+.band{background:var(--green);color:#fff;text-align:center}
+.band h2{color:#fff;margin:8px 0 14px}
+.band p{max-width:620px;margin:0 auto 26px;color:#d9e6df}
+.band-points{display:flex;gap:10px 26px;justify-content:center;flex-wrap:wrap;margin-bottom:28px;color:#f1ead6;font-weight:500}
+.band-points span::before{content:"✦";color:var(--gold2);margin-right:8px}
 
 /* TEACHERS */
-.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}
 .teacher{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 34px rgba(11,61,46,.09);transition:.3s;text-align:center}
 .teacher:hover{transform:translateY(-8px)}
-.tpic{height:190px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center;position:relative}
-.tpic .av{width:112px;height:112px;border-radius:50%;background:#fffaf0;border:4px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--green);font-weight:700}
-.tbody{padding:24px 24px 30px}
+.tpic{height:180px;background:linear-gradient(135deg,var(--green),var(--green2));display:grid;place-items:center}
+.av{position:relative;overflow:hidden;width:112px;height:112px;border-radius:50%;background:#fffaf0;border:4px solid var(--gold);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--green);font-weight:700}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tbody{padding:22px 22px 28px}
 .tbody h3{font-size:1.45rem}
 .role{color:var(--gold);font-weight:600;font-size:.86rem;margin:4px 0 12px}
 .tbody p{font-size:.93rem;color:var(--muted)}
@@ -146,111 +167,183 @@ nav.solid{background:rgba(11,61,46,.96);backdrop-filter:blur(8px);box-shadow:0 4
 
 /* PRICING */
 .pricing{background:linear-gradient(180deg,var(--cream),#f4ecd6)}
-.controls{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:30px 0}
-.seg{display:inline-flex;background:#fff;border-radius:99px;padding:5px;border:1px solid #e8d9a8}
-.seg button{border:0;background:none;padding:10px 20px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--muted);font-size:.92rem}
+.controls{display:flex;gap:14px 18px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.seg{display:inline-flex;flex-wrap:wrap;justify-content:center;background:#fff;border-radius:24px;padding:5px;border:1px solid #e8d9a8}
+.seg button{border:0;background:none;padding:10px 18px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--muted);font-size:.9rem;font-family:inherit}
 .seg button.on{background:var(--green);color:#fff}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:980px;margin:0 auto}
-.plan{background:#fff;border-radius:var(--r);padding:34px 26px;text-align:center;border:1px solid #efe6cf;position:relative}
+.plan{background:#fff;border-radius:var(--r);padding:32px 24px;text-align:center;border:1px solid #efe6cf;position:relative}
 .plan.best{border:2px solid var(--gold);transform:scale(1.04);box-shadow:0 18px 48px rgba(201,162,75,.25)}
-.plan.best::before{content:"Most popular";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a2108;font-size:.75rem;font-weight:700;padding:5px 16px;border-radius:99px}
+.plan.best::before{content:"Most popular";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#2a2108;font-size:.75rem;font-weight:700;padding:5px 16px;border-radius:99px;white-space:nowrap}
 .plan h3{font-size:1.5rem}
-.price{font-family:'Cormorant Garamond',serif;font-size:3.3rem;color:var(--green);font-weight:700;margin:10px 0 0}
+.price{font-family:'Cormorant Garamond',serif;font-size:3.2rem;color:var(--green);font-weight:700;margin:8px 0 0;line-height:1.1}
 .price small{font-size:1rem;color:var(--muted);font-family:Inter}
-.plan ul{list-style:none;margin:18px 0 24px;text-align:left}
+.plan ul{list-style:none;margin:16px 0 22px;text-align:left}
 .plan li{padding:6px 0 6px 24px;position:relative;font-size:.92rem}
 .plan li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
 .note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:22px}
 
 /* CLOCKS */
-.clocks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
-.clock{background:#fff;border-radius:16px;padding:22px;text-align:center;border:1px solid #efe6cf}
-.clock b{font-family:'Cormorant Garamond',serif;font-size:2.3rem;color:var(--green);display:block}
+.clocks{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:34px}
+.clock{background:#fff;border-radius:16px;padding:22px 12px;text-align:center;border:1px solid #efe6cf}
+.clock b{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--green);display:block;line-height:1.2}
 .clock span{color:var(--muted);font-size:.88rem}
 .clock.pk{background:var(--green);border:0}.clock.pk b{color:var(--gold2)}.clock.pk span{color:#bcd0c6}
 
 /* FAQ */
-details{background:#fff;border-radius:14px;padding:18px 24px;margin-bottom:12px;border:1px solid #efe6cf}
+details{background:#fff;border-radius:14px;padding:16px 22px;margin-bottom:10px;border:1px solid #efe6cf}
 summary{cursor:pointer;font-weight:600;color:var(--green);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
 summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
 details[open] summary::after{content:"−"}
-details p{margin-top:12px;color:var(--muted);font-size:.95rem}
-.faq{max-width:800px;margin:40px auto 0}
+details p{margin-top:10px;color:var(--muted);font-size:.95rem}
+.faq{max-width:800px;margin:34px auto 0}
 
 /* CONTACT */
-.contact{background:linear-gradient(160deg,var(--green),#072a20);color:#fff}
+.contact{background:linear-gradient(160deg,rgba(11,61,46,.93),rgba(7,42,32,.95)),url(images/contact.jpg) center/cover,#0b3d2e;color:#fff}
 .contact h2{color:#fff}
-.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:start}
+.c-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;align-items:center}
 .c-info p{color:#cfe0d7;margin:14px 0 24px}
 .c-item{display:flex;gap:14px;align-items:center;margin-bottom:16px;color:#fff}
-.c-item i{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-size:1.3rem}
+.c-item i{width:46px;height:46px;border-radius:12px;background:#25d366;display:grid;place-items:center;font-style:normal;font-size:1.3rem;flex:none}
+.c-item i svg{width:26px;height:26px;fill:#fff}
+.c-item i.plain{background:rgba(255,255,255,.1)}
 .c-item small{display:block;color:#9fbcaf}
-form{background:#fffaf0;border-radius:22px;padding:32px;color:var(--ink);border:5px solid var(--gold)}
+.c-item a{word-break:break-all}
+form{background:#fffaf0;border-radius:22px;padding:30px;color:var(--ink);border:5px solid var(--gold)}
 form h3{margin-bottom:4px}
 .fg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 .fg .full{grid-column:1/-1}
 label{font-size:.82rem;font-weight:600;color:var(--green);display:block;margin-bottom:5px}
-input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #e2d3a2;border-radius:10px;font:inherit;background:#fff}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-form .btn{width:100%;justify-content:center;margin-top:18px}
+input,select{width:100%;padding:12px 14px;border:1.5px solid #e2d3a2;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+form .btn{width:100%;margin-top:18px}
 .alt{text-align:center;font-size:.84rem;color:var(--muted);margin-top:12px}.alt a{color:var(--green);font-weight:600;text-decoration:underline}
 
-footer{background:#051f17;color:#9fbcaf;padding:44px 0 26px;font-size:.9rem}
+footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 .f-in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+.f-brand{display:flex;align-items:center;gap:16px}
+.f-logo{height:72px;width:auto;background:transparent;border:0;border-radius:0;padding:0;object-fit:contain;object-position:left center;mix-blend-mode:screen}
 .f-in a:hover{color:var(--gold2)}
-.copy{text-align:center;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem}
+.copy{text-align:center;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem}
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:ring 2.4s infinite}
 .wa svg{width:32px;height:32px;fill:#fff}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 26px rgba(37,211,102,0)}}
 
-.rev{opacity:0;transform:translateY(30px);transition:.8s}
+/* POPUP */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,31,23,.75);backdrop-filter:blur(4px)}
+.modal.open{display:flex;animation:mFade .35s}
+@keyframes mFade{from{opacity:0}to{opacity:1}}
+.m-card{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;max-width:860px;width:100%;max-height:92vh;overflow-y:auto;border-radius:24px;background:#fffaf0;border:5px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.5);animation:mUp .45s}
+@keyframes mUp{from{transform:translateY(30px) scale(.97)}to{transform:none}}
+.m-side{background:linear-gradient(rgba(11,61,46,.88),rgba(11,61,46,.94)),url(images/modal.jpg) center/cover,#0b3d2e;color:#fff;padding:38px 30px}
+.m-side h3{color:#fff;font-size:2rem;margin:10px 0}
+.m-side p{color:#cfe0d7;font-size:.95rem}
+.m-side ul{list-style:none;margin-top:18px}
+.m-side li{padding:6px 0 6px 26px;position:relative;font-size:.93rem}
+.m-side li::before{content:"✓";position:absolute;left:0;color:#e6c778;font-weight:700}
+.m-form{border:0;border-radius:0;background:transparent;padding:38px 30px}
+.m-form .fg{margin-top:12px}
+.m-x{position:absolute;top:10px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(11,61,46,.9);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer}
+.m-x:hover{background:#c9a24b;color:#2a2108}
+.m-skip{display:block;width:100%;text-align:center;margin-top:12px;background:none;border:0;color:var(--muted);font-size:.85rem;cursor:pointer;text-decoration:underline;font-family:inherit}
+
+.rev{opacity:0;transform:translateY(26px);transition:.8s}
 .rev.in{opacity:1;transform:none}
 
-@media(max-width:900px){
- .hero-grid,.demo-grid,.c-grid{grid-template-columns:1fr}
- .moon-wrap{order:-1}.moon{width:210px}
- .cards,.tgrid,.road-grid,.plans{grid-template-columns:1fr}
- .steps,.clocks,.strip-in{grid-template-columns:1fr 1fr}
- .plan.best{transform:none}
- .links{position:fixed;inset:64px 0 auto 0;background:var(--green);flex-direction:column;padding:24px;gap:18px;display:none}
- .links.open{display:flex}.burger{display:block}
- section{padding:60px 0}.hero{padding-top:100px}
- .fg{grid-template-columns:1fr}
+/* ===== TABLET & MOBILE ===== */
+@media(max-width:1024px){
+  html{scroll-snap-type:none;scroll-padding-top:72px}
+  section,.hero,footer{scroll-snap-align:none;scroll-snap-stop:normal}
+  section{display:block;padding:84px 0 44px;min-height:0}
+  .hero{display:flex;min-height:0;padding:96px 0 120px}
+  .mosque{height:84px}
+  .hero-grid,.demo-grid,.c-grid{grid-template-columns:1fr;gap:28px}
+  .moon-wrap{order:-1}.moon{width:150px}
+  .cards,.tgrid,.road-grid,.plans{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .clocks{grid-template-columns:1fr 1fr}.clock.pk{grid-column:1/-1}
+  .plan.best{transform:none}
+  .band{background:var(--green)}
+  #nav{z-index:80}
+  .nav-in{position:relative}
+  .logo{flex:1;min-width:0}
+  .logo > span:last-child{min-width:0}
+  .logo-mark{width:54px;height:46px}
+  .logo b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .logo small{display:none}
+  .burger{display:flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;position:relative;z-index:2}
+  .links{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:81;background:var(--green);flex-direction:column;align-items:stretch;padding:16px 18px 20px;gap:4px;display:none;box-shadow:0 16px 28px rgba(0,0,0,.28);border-radius:0 0 16px 16px}
+  .links.open{display:flex}
+  .links a{padding:12px 8px;font-size:1.05rem}
+  .links a.btn{align-self:stretch;margin-top:8px;color:#2a2108}
+  .fg{grid-template-columns:1fr}
+  form,.m-form{padding:20px 16px;max-width:100%}
+  form{border-width:3px}
+  input,select{font-size:16px}
+  .wa{width:54px;height:54px;right:14px;bottom:14px}
+  .modal{align-items:flex-end;justify-content:stretch;padding:0;overflow-y:auto}
+  .m-card{display:block;width:100%;max-width:none;max-height:92dvh;margin-top:auto;border-width:0;border-top:4px solid var(--gold);border-radius:20px 20px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .m-side{display:none}
+  .m-form{padding:28px 16px calc(18px + env(safe-area-inset-bottom))}
+  .m-x{top:8px;right:8px}
+  .f-in{flex-direction:column;align-items:flex-start}
+  .f-logo{height:64px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+@media(max-width:480px){
+  .wrap{padding:0 16px}
+  .steps{grid-template-columns:1fr}
+  .cta-row .btn{width:100%}
+  .letters{gap:8px}.L{font-size:2.1rem}
+  .price{font-size:2.8rem}
+  .clock b{font-size:1.8rem}
+  .logo small{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <!-- NAV -->
-<nav id="nav"><div class="wrap nav-in">
+<div id="nav"><div class="wrap nav-in">
   <a href="#top" class="logo">
-    <svg width="40" height="40" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="none" stroke="#e6c778" stroke-width="1.5"/><path d="M26 9a11 11 0 1 0 0 22 9 9 0 1 1 0-22z" fill="#e6c778"/><path d="M29 13l1 2.4 2.5.2-1.9 1.7.6 2.5-2.2-1.3-2.2 1.3.6-2.5-1.9-1.7 2.5-.2z" fill="#e6c778"/></svg>
+    <span class="logo-mark">
+      <img src="images/logo.png" alt="Yousuf Quran Academy logo" onerror="this.parentNode.classList.add('nologo');this.remove()">
+      <svg class="fb" viewBox="0 0 40 40"><path d="M26 7a13 13 0 1 0 0 26 10.500 10.500 0 1 1 0-26z" fill="#e6c778"/><path d="M30 13l1.200 3 3 .3-2.300 2 .7 3-2.600-1.600-2.600 1.600.7-3-2.300-2 3-.3z" fill="#e6c778"/></svg>
+    </span>
     <span><b>Yousuf Quran Academy</b><small>Online Quran Learning</small></span>
   </a>
-  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <button class="burger" id="burger" aria-label="Open menu">☰</button>
   <div class="links" id="links">
-    <a href="#courses">Courses</a><a href="#teachers">Teachers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    <a href="#courses">Courses</a><a href="#demo">Try a Lesson</a><a href="#teachers">Teachers</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     <a href="#trial" class="btn btn-gold" style="padding:10px 22px">Free Trial</a>
   </div>
-</div></nav>
+</div></div>
 
-<!-- HERO -->
-<header class="hero" id="top">
+<div class="dots" id="dots" aria-label="Page sections"></div>
+
+<!-- 1. HERO -->
+<header class="hero" id="top" data-dot="Home">
   <svg class="geo" aria-hidden="true"><defs><pattern id="gp" width="90" height="90" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e6c778" stroke-width="1.2"><rect x="25" y="25" width="40" height="40"/><rect x="25" y="25" width="40" height="40" transform="rotate(45 45 45)"/><circle cx="45" cy="45" r="8"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#gp)"/></svg>
   <span class="star" style="top:18%;left:8%;font-size:1.4rem">✦</span>
   <span class="star" style="top:30%;left:46%;font-size:.9rem;animation-delay:1s">✦</span>
   <span class="star" style="top:12%;right:12%;font-size:1.2rem;animation-delay:.5s">✦</span>
-  <span class="star" style="top:60%;left:5%;font-size:.8rem;animation-delay:1.8s">✦</span>
   <div class="wrap hero-grid">
     <div>
       <div class="bismillah ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
       <h1>Learn the Quran <em>with love</em>, from the comfort of home</h1>
-      <p class="lead">Live one-on-one classes with certified, experienced teachers for children and adults in the UK, USA and Canada. Noorani Qaida, Nazira and Hifz, at your pace and your time.</p>
+      <p class="lead">Live one-on-one classes with certified, experienced teachers for children and adults of every age, in the UK, USA, Canada, Australia and around the world.</p>
       <div class="cta-row">
         <a href="#trial" class="btn btn-gold">Book a Free Trial Class →</a>
         <a href="#courses" class="btn btn-line">Explore Courses</a>
       </div>
-      <div class="badges"><span>1-on-1 live classes</span><span>30+ years of teaching experience</span><span>Flexible timings</span></div>
+      <div class="stats">
+        <div><b>30+</b><span>Years of teaching</span></div>
+        <div><b>15+</b><span>Years online</span></div>
+        <div><b>1-on-1</b><span>Personal classes</span></div>
+        <div><b>Free</b><span>Trial class</span></div>
+      </div>
     </div>
     <div class="moon-wrap">
       <svg class="moon" viewBox="0 0 400 400" aria-hidden="true">
@@ -269,149 +362,148 @@ footer{background:#051f17;color:#9fbcaf;padding:44px 0 26px;font-size:.9rem}
   </svg>
 </header>
 
-<!-- TRUST STRIP -->
-<div class="strip"><div class="wrap strip-in">
-  <div class="rev"><b>30+</b><span>Years of teaching experience</span></div>
-  <div class="rev"><b>15+</b><span>Years teaching online worldwide</span></div>
-  <div class="rev"><b>1-on-1</b><span>Personal attention every class</span></div>
-  <div class="rev"><b>Free</b><span>Trial class, no payment needed</span></div>
-</div></div>
-
-<!-- COURSES -->
-<section id="courses"><div class="wrap">
-  <div class="center rev"><span class="eyebrow">Our Courses</span><h2>Three clear paths to the Quran</h2><p class="sub">Every student begins with a free assessment, so we place them at exactly the right level.</p></div>
+<!-- 2. COURSES -->
+<section id="courses" data-dot="Courses"><div class="wrap">
+  <div class="center rev"><span class="eyebrow">Our Courses</span><h2>Three clear paths to the Quran</h2><p class="sub">Whatever your age or level, we begin with a free assessment and place you exactly where you will learn best.</p></div>
   <div class="cards">
-    <article class="course rev"><div class="ico ar">ا</div><span class="tag">Beginners · Ages 4+</span>
-      <h3>Noorani Qaida</h3><div class="arname ar">القاعدة النورانية</div>
-      <p>The foundation of correct Quran reading. Perfect for children and adults who are starting from the very beginning.</p>
-      <ul><li>Arabic letters and correct pronunciation</li><li>Makharij (points of articulation)</li><li>Joining letters, vowels and basic Tajweed</li><li>Weekly progress updates for parents</li></ul>
+    <article class="course rev"><div class="ico ar">ا</div><span class="tag">Where many learners begin</span>
+      <h3>Noorani Qaida</h3><div class="en">Quran Reading Foundation</div><div class="arname ar">القاعدة النورانية</div>
+      <p>The foundation of reading the Quran correctly. A gentle starting point for anyone new to reading Arabic, whether a young child or an adult beginner.</p>
+      <ul><li>Arabic letters and correct pronunciation</li><li>Makharij (where each letter sounds from)</li><li>Joining letters, vowels and basic Tajweed</li><li>Regular progress updates</li></ul>
       <a href="#trial" class="btn btn-green">Start Qaida</a></article>
     <article class="course rev"><div class="ico ar">ق</div><span class="tag">Most chosen</span>
-      <h3>Nazira Quran</h3><div class="arname ar">ناظرة القرآن</div>
-      <p>Fluent, beautiful recitation of the Holy Quran with Tajweed, guided step by step until you complete the Quran.</p>
-      <ul><li>Reading with correct Tajweed rules</li><li>Fluency, rhythm and confidence</li><li>Live correction of every mistake</li><li>Suitable for children, teens and adults</li></ul>
-      <a href="#trial" class="btn btn-green">Start Nazira</a></article>
-    <article class="course rev"><div class="ico ar">ح</div><span class="tag">Dedicated · Ages 7+</span>
-      <h3>Hifz-ul-Quran</h3><div class="arname ar">حفظ القرآن</div>
-      <p>A structured memorization programme with daily revision (Muraja'ah) so what you learn stays with you for life.</p>
-      <ul><li>New lesson, recent revision and old revision</li><li>Personal schedule and targets</li><li>Tajweed-accurate memorization</li><li>Monthly progress review with parents</li></ul>
-      <a href="#trial" class="btn btn-green">Start Hifz</a></article>
+      <h3>Nazira Quran</h3><div class="en">Quran Recitation with Tajweed</div><div class="arname ar">ناظرة القرآن</div>
+      <p>Fluent, beautiful recitation of the Holy Quran, guided step by step. Learners of all ages, from children to elders, read the Quran with us and work towards completing it.</p>
+      <ul><li>Reading with correct Tajweed rules</li><li>Fluency, rhythm and confidence</li><li>Live correction of mistakes</li><li>Pace set around your own routine</li></ul>
+      <a href="#trial" class="btn btn-green">Start Recitation</a></article>
+    <article class="course rev"><div class="ico ar">ح</div><span class="tag">A long-term journey</span>
+      <h3>Hifz-ul-Quran</h3><div class="en">Quran Memorization</div><div class="arname ar">حفظ القرآن</div>
+      <p>A structured memorization programme with daily revision (Muraja'ah), so that what you learn stays with you. Usually best once reading is fluent, and your teacher will advise when to begin.</p>
+      <ul><li>New lesson, recent and old revision</li><li>A personal schedule and targets</li><li>Tajweed-accurate memorization</li><li>Regular review with you or your family</li></ul>
+      <a href="#trial" class="btn btn-green">Start Memorization</a></article>
   </div>
 </div></section>
 
-<!-- QAIDA DEMO -->
-<section class="demo"><div class="wrap demo-grid">
+<!-- 3. QAIDA DEMO -->
+<section class="demo" id="demo" data-dot="Try a lesson"><div class="wrap demo-grid">
   <div class="rev"><span class="eyebrow">Try a Lesson</span>
     <h2>See how a Qaida class feels</h2>
-    <ul><li>Your teacher shows each letter on a shared screen</li><li>Students repeat after the teacher, one letter at a time</li><li>Mistakes are corrected gently, right away</li><li>Parents are welcome to sit in and watch</li></ul>
-    <a href="#trial" class="btn btn-gold">Book Your Free Trial</a></div>
+    <ul><li>Your teacher shows each letter on a shared screen</li><li>You repeat after the teacher, one letter at a time</li><li>Mistakes are corrected gently, right away</li><li>Family members are welcome to sit in and watch</li></ul>
+    <a href="#trial" class="btn btn-gold" data-open-modal>Book Your Free Trial</a></div>
   <div class="board rev">
     <div class="board-title">✦ Tap a letter ✦</div>
     <div class="letters" id="letters"></div>
     <div class="say" id="say">Tap any letter, or press <b>Auto-play</b> to watch a class demo.</div>
-    <div class="play-line"><button class="btn btn-green" id="auto">▶ Auto-play</button><button class="btn btn-green" id="stop" style="background:#8a6d1f">■ Stop</button></div>
+    <div class="play-line">
+      <button class="btn btn-green" id="auto">▶ Auto-play</button>
+      <button class="btn btn-green" id="stop" style="background:#8a6d1f">■ Stop</button>
+      <button class="btn btn-green" id="snd" style="background:#4a6b5b">🔊 Sound on</button>
+    </div>
   </div>
 </div></section>
 
-<!-- HOW IT WORKS -->
-<section><div class="wrap center">
+<!-- 4. HOW IT WORKS -->
+<section id="how" data-dot="How it works"><div class="wrap center">
   <div class="rev"><span class="eyebrow">How It Works</span><h2>Start in four simple steps</h2></div>
   <div class="steps">
     <div class="step rev"><div class="num">1</div><h3>Book free trial</h3><p>Fill in the short form or message us on WhatsApp.</p></div>
     <div class="step rev"><div class="num">2</div><h3>Meet your teacher</h3><p>A free class and level assessment on Zoom or Google Meet.</p></div>
-    <div class="step rev"><div class="num">3</div><h3>Choose your plan</h3><p>Pick the days per week that suit your family.</p></div>
-    <div class="step rev"><div class="num">4</div><h3>Learn and grow</h3><p>Regular live classes with clear progress reports.</p></div>
+    <div class="step rev"><div class="num">3</div><h3>Choose your plan</h3><p>Pick the days per week that suit you and your family.</p></div>
+    <div class="step rev"><div class="num">4</div><h3>Learn and grow</h3><p>Regular live classes with clear progress updates.</p></div>
   </div>
 </div></section>
 
-<!-- ROADMAP -->
-<section class="road"><div class="wrap">
-  <div class="center rev"><span class="eyebrow">Learning Roadmap</span><h2>What your journey looks like</h2><p class="sub">Timelines depend on the student's age, practice and regularity. Your teacher will set a personal target after the trial class.</p></div>
+<!-- 5. ROADMAP -->
+<section class="road" id="road" data-dot="Learning path"><div class="wrap">
+  <div class="center rev"><span class="eyebrow">Learning Roadmap</span><h2>What your journey might look like</h2><p class="sub">Timelines depend on each student's practice and regularity. Your teacher will suggest a personal target after the trial class.</p></div>
   <div class="road-grid">
-    <div class="rm rev"><h3>Noorani Qaida</h3><ol><li>Arabic letters and sounds</li><li>Joined letters and short vowels</li><li>Tanween, sukoon and shaddah</li><li>Madd letters and reading words</li><li>Ready to begin the Quran</li></ol><small>Usually completed in a few months with regular classes.</small></div>
-    <div class="rm rev"><h3>Nazira Quran</h3><ol><li>Short surahs with Tajweed</li><li>Juz Amma fluency</li><li>Para-by-para reading</li><li>Advanced Tajweed practice</li><li>Khatm (completion) of the Quran</li></ol><small>Most students complete within one to two years.</small></div>
-    <div class="rm rev"><h3>Hifz-ul-Quran</h3><ol><li>Pre-Hifz Tajweed check</li><li>Daily new lesson (Sabaq)</li><li>Recent revision (Sabqi)</li><li>Old revision (Manzil)</li><li>Monthly testing and review</li></ol><small>A long-term commitment that needs daily practice at home.</small></div>
+    <div class="rm rev"><h3>Noorani Qaida</h3><div class="en">Quran Reading Foundation</div><ol><li>Arabic letters and sounds</li><li>Joined letters and short vowels</li><li>Tanween, sukoon and shaddah</li><li>Madd letters and reading words</li><li>Ready to begin the Quran</li></ol><small>Often completed within a few months of regular classes.</small></div>
+    <div class="rm rev"><h3>Nazira Quran</h3><div class="en">Quran Recitation with Tajweed</div><ol><li>Short surahs with Tajweed</li><li>Juz Amma fluency</li><li>Reading para by para</li><li>Advanced Tajweed practice</li><li>Khatm (completion) of the Quran</li></ol><small>Many students complete in about one to two years.</small></div>
+    <div class="rm rev"><h3>Hifz-ul-Quran</h3><div class="en">Quran Memorization</div><ol><li>Tajweed and fluency check</li><li>Daily new lesson (Sabaq)</li><li>Recent revision (Sabqi)</li><li>Old revision (Manzil)</li><li>Regular testing and review</li></ol><small>A long-term commitment that benefits from daily practice at home.</small></div>
   </div>
 </div></section>
 
-<!-- VIDEO -->
-<section><div class="wrap center">
-  <div class="rev"><span class="eyebrow">Meet the Academy</span><h2>A message from our founder</h2><p class="sub">A short introduction to how we teach and what families can expect.</p></div>
-  <div class="video-box rev" id="vbox">
-    <div class="vph" id="vph"><div><div class="pb">▶</div><div class="ar" style="font-size:1.8rem;color:#e6c778">السلام عليكم</div><p style="color:#bcd0c6;margin-top:6px">Introduction video coming soon</p></div></div>
-  </div>
+<!-- 6. PHOTO BANNER -->
+<section class="band" id="offer" data-dot="Free trial"><div class="wrap">
+  <span class="eyebrow">Free Trial Class</span>
+  <h2>Try a class before you decide</h2>
+  <p>Meet your teacher, see how we teach, and receive a clear learning plan for you or your child. No payment, no obligation.</p>
+  <div class="band-points"><span>One-on-one</span><span>Your own timings</span><span>Experienced teachers</span></div>
+  <a href="#trial" class="btn btn-gold" data-open-modal><svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" style="fill:#2a2108"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm6.3 17.5c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5z"/></svg> Book Free Trial</a>
 </div></section>
 
-<!-- TEACHERS -->
-<section id="teachers" style="background:#f4ecd6"><div class="wrap">
+<!-- 7. TEACHERS -->
+<section id="teachers" data-dot="Teachers" style="background:#f4ecd6"><div class="wrap">
   <div class="center rev"><span class="eyebrow">Our Teachers</span><h2>Learn from experienced, certified teachers</h2><p class="sub">Patient, caring and experienced with students around the world.</p></div>
   <div class="tgrid">
-    <article class="teacher founder rev"><div class="tpic"><div class="av">QY</div></div><div class="tbody">
+    <article class="teacher founder rev"><div class="tpic"><div class="av"><span>QY</span><img src="images/teachers/qari-yousuf.jpg" alt="Qari Muhammad Yousuf" loading="lazy" onerror="this.remove()"></div></div><div class="tbody">
       <h3>Qari Muhammad Yousuf</h3><div class="role">Founder & Lead Teacher</div>
       <p>Almost 30 years of teaching the Quran, including about 15 years online with students in Norway, Canada and the UK.</p>
       <div class="chips"><span>30 yrs teaching</span><span>15 yrs online</span><span>Norway · Canada · UK</span></div></div></article>
-    <article class="teacher rev"><div class="tpic"><div class="av">GA</div></div><div class="tbody">
+    <article class="teacher rev"><div class="tpic"><div class="av"><span>GA</span><img src="images/teachers/ghayur-abbas.jpg" alt="Maulana Ghayur Abbas" loading="lazy" onerror="this.remove()"></div></div><div class="tbody">
       <h3>Maulana Ghayur Abbas</h3><div class="role">Senior Teacher</div>
-      <p>About 10 years of online teaching experience with students in Pakistan and Australia.</p>
+      <p>About 10 years of online Quran teaching experience with students in Pakistan and Australia.</p>
       <div class="chips"><span>10 yrs online</span><span>Pakistan · Australia</span></div></div></article>
-    <article class="teacher rev"><div class="tpic"><div class="av">UM</div></div><div class="tbody">
-      <h3>Muhammad Umar Muawiyah</h3><div class="role">Quran Teacher · IT Graduate</div>
-      <p>A graduate working in IT who also teaches the Quran, with 3 to 5 years of teaching experience. Comfortable with online tools and young learners.</p>
-      <div class="chips"><span>3–5 yrs teaching</span><span>Tech-savvy</span></div></div></article>
+    <article class="teacher rev"><div class="tpic"><div class="av"><span>UM</span><img src="images/teachers/umar-muavia.jpg" alt="Muhammad Umar Muavia" loading="lazy" onerror="this.remove()"></div></div><div class="tbody">
+      <h3>Muhammad Umar Muavia</h3><div class="role">Quran Teacher · IT Graduate</div>
+      <p>A graduate working in IT who also teaches the Quran, with 3 to 5 years of Quran teaching experience. Comfortable with online tools and young learners.</p>
+      <div class="chips"><span>3–5 yrs Quran teaching</span><span>IT Graduate</span></div></div></article>
   </div>
 </div></section>
 
-<!-- PRICING -->
-<section class="pricing" id="pricing"><div class="wrap">
+<!-- 8. PRICING -->
+<section class="pricing" id="pricing" data-dot="Pricing"><div class="wrap">
   <div class="center rev"><span class="eyebrow">Fees</span><h2>Simple, honest monthly pricing</h2><p class="sub">One-on-one live classes. Every plan starts with a free trial class.</p></div>
   <div class="controls">
-    <div class="seg" id="segCourse"><button class="on" data-c="qn">Qaida & Nazira</button><button data-c="hifz">Hifz</button></div>
-    <div class="seg" id="segCur"><button class="on" data-cur="USD">$ USD</button><button data-cur="GBP">£ GBP</button><button data-cur="CAD">C$ CAD</button></div>
+    <div class="seg" id="segCourse"><button class="on" data-c="qn">Qaida & Nazira (Recitation)</button><button data-c="hifz">Hifz (Memorization)</button></div>
+    <div class="seg" id="segCur"><button class="on" data-cur="USD">$ USD</button><button data-cur="GBP">£ GBP</button><button data-cur="CAD">C$ CAD</button><button data-cur="AUD">A$ AUD</button></div>
   </div>
   <div class="plans" id="plans"></div>
   <p class="note">Sibling discount available. Ask us on WhatsApp. Prices are monthly and may be updated.</p>
 </div></section>
 
-<!-- TIME ZONES -->
-<section><div class="wrap center">
+<!-- 9. TIME ZONES -->
+<section id="timezones" data-dot="Class times"><div class="wrap center">
   <div class="rev"><span class="eyebrow">Class Timings</span><h2>Classes that fit your time zone</h2><p class="sub">Our teachers are based in Pakistan and teach at times that suit families abroad, including early mornings, evenings and weekends.</p></div>
   <div class="clocks">
     <div class="clock rev"><b id="t-uk">--:--</b><span>London, UK</span></div>
     <div class="clock rev"><b id="t-ny">--:--</b><span>New York, USA</span></div>
     <div class="clock rev"><b id="t-to">--:--</b><span>Toronto, Canada</span></div>
+    <div class="clock rev"><b id="t-sy">--:--</b><span>Sydney, Australia</span></div>
     <div class="clock pk rev"><b id="t-pk">--:--</b><span>Lahore, Pakistan</span></div>
   </div>
 </div></section>
 
-<!-- FAQ -->
-<section id="faq" style="background:#f4ecd6"><div class="wrap">
+<!-- 10. FAQ -->
+<section id="faq" data-dot="FAQ" style="background:#f4ecd6"><div class="wrap">
   <div class="center rev"><span class="eyebrow">Questions</span><h2>Frequently asked questions</h2></div>
   <div class="faq rev">
     <details><summary>How does the free trial class work?</summary><p>Book through the form or WhatsApp. We schedule a free class with a teacher, who checks the student's level and explains the plan. There is no payment and no obligation.</p></details>
-    <details><summary>What do we need to join classes?</summary><p>A laptop, tablet or phone with internet, and Zoom or Google Meet. A quiet corner and a Quran or Qaida book are enough.</p></details>
-    <details><summary>What age can children start?</summary><p>Most children can begin Noorani Qaida from around age 4 to 5. Hifz is usually best from age 7 and above, once reading is fluent.</p></details>
-    <details><summary>Are classes one-on-one?</summary><p>Yes. Every class is live and one-on-one, so the teacher's full attention is on your child or on you.</p></details>
-    <details><summary>Can parents sit in on classes?</summary><p>Absolutely. We encourage parents to join, especially for younger children.</p></details>
-    <details><summary>Can I choose my class days and times?</summary><p>Yes. Choose from 2 to 5 days per week and tell us your preferred times. We will match you with a teacher who is available.</p></details>
+    <details><summary>Who can join?</summary><p>Learners of every age: children, teens and adults. Many children begin with Noorani Qaida at around 4 or 5, and many adults begin from the very start too. There is no age limit. After the trial class, your teacher will suggest the right starting point and pace for you.</p></details>
+    <details><summary>Which countries do you teach in?</summary><p>We teach students worldwide, including the UK, USA, Canada and Australia. Class times are arranged to suit your time zone.</p></details>
+    <details><summary>What do we need to join classes?</summary><p>A laptop, tablet or phone with internet, and Zoom or Google Meet. A quiet corner is enough. We share the Quran and Qaida on screen during class, so you do not need your own book.</p></details>
+    <details><summary>Are classes one-on-one?</summary><p>Yes. Every class is live and one-on-one, so the teacher's full attention is on you or your child.</p></details>
+    <details><summary>Can family members sit in on classes?</summary><p>Absolutely. We encourage parents to join, especially for younger children.</p></details>
+    <details><summary>Can I choose my class days and times?</summary><p>Yes. Choose from 2 to 5 days per week and tell us your preferred times.</p></details>
     <details><summary>How do I pay?</summary><p>We will share simple payment options after your trial class. You only pay if you decide to continue.</p></details>
   </div>
 </div></section>
 
-<!-- CONTACT -->
-<section class="contact" id="trial"><div class="wrap c-grid">
+<!-- 11. CONTACT -->
+<section class="contact" id="trial" data-dot="Contact"><div class="wrap c-grid">
   <div class="c-info rev"><span class="eyebrow">Free Trial</span><h2>Begin your Quran journey today</h2>
     <p>Share a few details and we will reply on WhatsApp to arrange your free trial class at a time that suits you.</p>
-    <div class="c-item"><i>💬</i><div><small>WhatsApp</small><a id="waLink" href="#">923184526131</a></div></div>
-    <div class="c-item"><i>✉️</i><div><small>Email</small><a id="mailLink" href="#">info@yousufquranacademy.com</a></div></div>
-    <div class="c-item"><i>🌍</i><div><small>Serving</small>United Kingdom · USA · Canada</div></div>
+    <div class="c-item"><i aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.8 1.5 5.8 1.5 6.9 0 12.5-5.6 12.5-12.5S22.9 3 16 3zm6.3 17.5c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.1-2.1-.1-.5-.2-1.1-.4-1.9-.7-3.3-1.4-5.4-4.7-5.6-4.9-.2-.2-1.3-1.7-1.3-3.2s.8-2.3 1.1-2.6c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.2.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.2 1c.3.1.5.2.6.3.1.2.1.8-.2 1.5z"/></svg></i><div><small>WhatsApp</small><a id="waLink" href="#">+92 3XX XXXXXXX</a></div></div>
+    <div class="c-item"><i class="plain">✉️</i><div><small>Email</small><a id="mailLink" href="#">info@yousufquranacademy.com</a></div></div>
+    <div class="c-item"><i class="plain">🌍</i><div><small>Serving</small>UK · USA · Canada · Australia · Worldwide</div></div>
   </div>
   <form id="form" class="rev">
     <h3>Book your free trial</h3><p style="color:var(--muted);font-size:.9rem">It takes less than a minute.</p>
     <div class="fg">
-      <div><label>Your name</label><input id="f-name" required></div>
-      <div><label>Student's age</label><input id="f-age" type="number" min="3" max="90" required></div>
-      <div><label>Country</label><select id="f-country"><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Other</option></select></div>
-      <div><label>Course</label><select id="f-course"><option>Noorani Qaida</option><option>Nazira Quran</option><option>Hifz-ul-Quran</option><option>Not sure yet</option></select></div>
+      <div><label>Your name</label><input id="f-name" required autocomplete="name"></div>
+      <div><label>Student's age (optional)</label><input id="f-age" type="number" min="3" max="99"></div>
+      <div><label>Country</label><select id="f-country"></select></div>
+      <div><label>Course</label><select id="f-course"></select></div>
       <div class="full"><label>Preferred days and times (your local time)</label><input id="f-time" placeholder="e.g. weekdays after 5pm"></div>
     </div>
     <button class="btn btn-gold" type="submit">Send on WhatsApp →</button>
@@ -420,87 +512,184 @@ footer{background:#051f17;color:#9fbcaf;padding:44px 0 26px;font-size:.9rem}
 </div></section>
 
 <footer><div class="wrap">
-  <div class="f-in"><div><b style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem">Yousuf Quran Academy</b><br>Online Quran classes for the UK, USA and Canada</div>
-  <div><a href="#courses">Courses</a> · <a href="#teachers">Teachers</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></div></div>
+  <div class="f-in">
+    <div class="f-brand"><img class="f-logo" src="images/logo.png" alt="Yousuf Quran Academy" onerror="this.remove()"><div><b style="color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.3rem">Yousuf Quran Academy</b><br>Online Quran classes for students worldwide</div></div>
+    <div><a href="#courses">Courses</a> · <a href="#teachers">Teachers</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></div>
+  </div>
   <div class="copy">© <span id="yr"></span> Yousuf Quran Academy · yousufquranacademy.com</div>
 </div></footer>
 
-<a class="wa" id="waFloat" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.4 8.6 3.4 15.5c0 2.3.6 4.4 1.7 6.3L3 29l7.4-2c1.8 1 3.800 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S22.900 3 16 3zm6.300 17.500c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.100-.4-1.900-.7-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.500l1 2.400c.1.200.1.400 0 .600l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.200.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2.200 1c.3.100.5.200.6.300.1.200.1.800-.2 1.500z"/></svg></a>
+<a class="wa" id="waFloat" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-2c1.800 1 3.800 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S22.900 3 16 3zm6.300 17.500c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.100-.4-1.900-.7-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.5l1 2.400c.1.200.1.400 0 .6l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.200.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2.200 1c.3.100.5.200.6.300.1.200.1.800-.2 1.500z"/></svg></a>
+
+<!-- FREE TRIAL POPUP -->
+<div class="modal" id="trialModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="m-card">
+    <button class="m-x" data-close aria-label="Close">×</button>
+    <div class="m-side">
+      <div class="ar" style="font-size:1.8rem;color:#e6c778">السلام عليكم</div>
+      <h3 id="mTitle">Free Trial Class</h3>
+      <p>Meet your teacher and see how we teach. No payment and no obligation.</p>
+      <ul><li>One-on-one live class</li><li>Free level assessment</li><li>Flexible days and timings</li><li>Experienced, certified teachers</li></ul>
+    </div>
+    <form class="m-form" id="mForm">
+      <h3>Book your free class</h3>
+      <p style="color:var(--muted);font-size:.9rem">We'll reply on WhatsApp to set a time.</p>
+      <div class="fg">
+        <div class="full"><label>Your name</label><input id="m-name" required autocomplete="name"></div>
+        <div><label>Country</label><select id="m-country"></select></div>
+        <div><label>Course</label><select id="m-course"></select></div>
+        <div class="full"><label>Preferred time (optional)</label><input id="m-time" placeholder="e.g. weekends, evenings"></div>
+      </div>
+      <button class="btn btn-gold" type="submit">Claim Free Trial →</button>
+      <button type="button" class="m-skip" data-close>No thanks, just browsing</button>
+    </form>
+  </div>
+</div>
 
 <script>
-/* ===== EDIT THESE THREE LINES ===== */
+/* ===== EDIT THESE LINES ===== */
 const WHATSAPP = "923184526131";                 // your number, country code first, no + or spaces
 const EMAIL    = "info@yousufquranacademy.com";  // your Cloudflare-routed email
-const VIDEO_ID = "";                             // YouTube video ID of your intro video (optional)
-/* ================================== */
+/* ============================ */
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 $("#yr").textContent=new Date().getFullYear();
-const pretty="+"+WHATSAPP;
-$("#waLink").textContent=pretty; $("#waLink").href="https://wa.me/"+WHATSAPP;
+$("#waLink").textContent="+"+WHATSAPP; $("#waLink").href="https://wa.me/"+WHATSAPP;
 $("#mailLink").href="mailto:"+EMAIL; $("#mailLink").textContent=EMAIL;
 $("#waFloat").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assalamu alaikum, I would like to book a free trial class.");
 
+/* country + course lists (shared by both forms) */
+const COUNTRIES=["United Kingdom","United States","Canada","Australia","New Zealand","Ireland","United Arab Emirates","Saudi Arabia","Norway","Germany","Other country (worldwide)"];
+const COURSES=["Noorani Qaida (Reading Foundation)","Nazira (Quran Recitation)","Hifz-ul-Quran (Memorization)","Not sure yet"];
+["f","m"].forEach(p=>{
+  $("#"+p+"-country").innerHTML=COUNTRIES.map(c=>"<option>"+c+"</option>").join("");
+  $("#"+p+"-course").innerHTML=COURSES.map(c=>"<option>"+c+"</option>").join("");
+});
+
 /* nav */
 const nav=$("#nav");
-addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40));
+addEventListener("scroll",()=>nav.classList.toggle("solid",scrollY>40),{passive:true});
 $("#burger").onclick=()=>$("#links").classList.toggle("open");
-$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+$$("#links a").forEach(a=>a.addEventListener("click",()=>$("#links").classList.remove("open")));
 
 /* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 $$(".rev").forEach(el=>io.observe(el));
 
-/* video */
-if(VIDEO_ID){$("#vbox").innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+VIDEO_ID+'" title="Introduction" allowfullscreen loading="lazy"></iframe>'}
+/* side dots */
+const secs=$$("[data-dot]"), dots=$("#dots");
+secs.forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.setAttribute("aria-label",s.dataset.dot);a.innerHTML="<span>"+s.dataset.dot+"</span>";dots.appendChild(a)});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$("#dots a").forEach((a,i)=>a.classList.toggle("on",secs[i]===e.target))}}),{rootMargin:"-50% 0px -49% 0px"});
+secs.forEach(s=>so.observe(s));
 
-/* Qaida demo */
-const LET=[["ا","Alif"],["ب","Baa"],["ت","Taa"],["ث","Thaa"],["ج","Jeem"],["ح","Haa"],["خ","Khaa"],["د","Daal"]];
+/* ===== QAIDA DEMO WITH SOFT SOUND ===== */
+const LET=[["ا","Alif","ألف"],["ب","Baa","باء"],["ت","Taa","تاء"],["ث","Thaa","ثاء"],["ج","Jeem","جيم"],["ح","Haa","حاء"],["خ","Khaa","خاء"],["د","Daal","دال"]];
 const lw=$("#letters");
-LET.forEach(([a,n],i)=>{const d=document.createElement("div");d.className="L";d.textContent=a;d.onclick=()=>pick(i);lw.appendChild(d)});
-function pick(i){
+LET.forEach((l,i)=>{const d=document.createElement("div");d.className="L";d.textContent=l[0];d.onclick=()=>pick(i,true);lw.appendChild(d)});
+let soundOn=true, actx=null;
+function chime(i){ /* very quiet, soft two-note tone made in the browser (no file needed) */
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==="suspended")actx.resume();
+    const base=[392,440,494,523,587,659,698,784][i%8], t=actx.currentTime;
+    [base,base*1.5].forEach((f,k)=>{
+      const o=actx.createOscillator(), g=actx.createGain();
+      o.type="sine"; o.frequency.value=f;
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(k?0.012:0.03,t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+1.5);
+    });
+  }catch(e){}
+}
+function speak(txt){ /* uses the device's Arabic voice if it has one */
+  try{
+    if(!("speechSynthesis" in window))return;
+    const v=speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang));
+    if(!v)return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(txt); u.voice=v; u.lang=v.lang; u.rate=.6; u.volume=.7;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sound(i){
+  if(!soundOn)return;
+  chime(i);
+  /* if you upload audio/1.mp3 ... audio/8.mp3, real recordings play; otherwise the Arabic voice is used */
+  const a=new Audio("audio/"+(i+1)+".mp3"); a.volume=.6;
+  a.play().catch(()=>speak(LET[i][2]));
+}
+if("speechSynthesis" in window)speechSynthesis.getVoices();
+function pick(i,user){
   $$(".L").forEach(x=>x.classList.remove("on","pulse"));
-  const el=$$(".L")[i];el.classList.add("on","pulse");
+  const el=$$(".L")[i]; el.classList.add("on","pulse");
   $("#say").innerHTML='<span class="ar" style="font-size:2rem;color:#0b3d2e">'+LET[i][0]+'</span><br><b>'+LET[i][1]+'</b> — repeat after your teacher';
+  sound(i);
 }
 let timer=null;
-$("#auto").onclick=()=>{clearInterval(timer);let i=0;pick(0);timer=setInterval(()=>{i=(i+1)%LET.length;pick(i)},1600)};
-$("#stop").onclick=()=>{clearInterval(timer)};
+$("#auto").onclick=()=>{clearInterval(timer);let i=0;pick(0);timer=setInterval(()=>{i=(i+1)%LET.length;pick(i)},2200)};
+$("#stop").onclick=()=>{clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}};
+$("#snd").onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 Sound on":"🔇 Sound off"};
 
-/* pricing */
+/* ===== PRICING ===== */
 const P={
- qn:{name:["Starter","Standard","Intensive"],cl:[8,12,20],d:["2 days / week","3 days / week","5 days / week"],USD:[39,55,85],GBP:[29,41,62],CAD:[49,69,105],len:"30 minutes per class"},
- hifz:{name:["Hifz Part-time","Hifz Standard","Hifz Intensive"],cl:[12,16,20],d:["3 days / week","4 days / week","5 days / week"],USD:[89,109,129],GBP:[69,85,99],CAD:[119,145,169],len:"30–45 minutes per class"}
+ qn:{name:["Starter","Standard","Intensive"],cl:[8,12,20],d:["2 days / week","3 days / week","5 days / week"],USD:[39,55,85],GBP:[29,41,62],CAD:[49,69,105],AUD:[59,85,129],len:"30 minutes per class"},
+ hifz:{name:["Hifz Part-time","Hifz Standard","Hifz Intensive"],cl:[12,16,20],d:["3 days / week","4 days / week","5 days / week"],USD:[89,109,129],GBP:[69,85,99],CAD:[119,145,169],AUD:[135,165,195],len:"30–45 minutes per class"}
 };
-const SYM={USD:"$",GBP:"£",CAD:"C$"};
+const SYM={USD:"$",GBP:"£",CAD:"C$",AUD:"A$"};
 let course="qn",cur="USD";
 function renderPlans(){
   const p=P[course];
   $("#plans").innerHTML=p.name.map((n,i)=>`
    <div class="plan ${i==1?'best':''}"><h3>${n}</h3>
    <div class="price">${SYM[cur]}${p[cur][i]}<small> /month</small></div>
-   <ul><li>${p.cl[i]} live classes per month</li><li>${p.d[i]}</li><li>${p.len}</li><li>One-on-one with certified teacher</li><li>Progress updates for parents</li></ul>
-   <a href="#trial" class="btn ${i==1?'btn-gold':'btn-green'}">Start Free Trial</a></div>`).join("");
+   <ul><li>${p.cl[i]} live classes per month</li><li>${p.d[i]}</li><li>${p.len}</li><li>One-on-one with a certified teacher</li><li>Progress updates</li></ul>
+   <a href="#trial" class="btn ${i==1?'btn-gold':'btn-green'}" data-open-modal>Start Free Trial</a></div>`).join("");
+  bindModalButtons();
 }
 $$("#segCourse button").forEach(b=>b.onclick=()=>{course=b.dataset.c;$$("#segCourse button").forEach(x=>x.classList.toggle("on",x===b));renderPlans()});
 $$("#segCur button").forEach(b=>b.onclick=()=>{cur=b.dataset.cur;$$("#segCur button").forEach(x=>x.classList.toggle("on",x===b));renderPlans()});
-renderPlans();
 
-/* live clocks (handles daylight saving automatically) */
+/* ===== CLOCKS (daylight saving handled automatically) ===== */
 function tick(){
-  const z={uk:"Europe/London",ny:"America/New_York",to:"America/Toronto",pk:"Asia/Karachi"};
+  const z={uk:"Europe/London",ny:"America/New_York",to:"America/Toronto",sy:"Australia/Sydney",pk:"Asia/Karachi"};
   for(const k in z){$("#t-"+k).textContent=new Date().toLocaleTimeString("en-GB",{timeZone:z[k],hour:"2-digit",minute:"2-digit"})}
 }
-tick();setInterval(tick,20000);
+tick(); setInterval(tick,20000);
 
-/* form -> WhatsApp / email (no backend needed) */
-function msg(){
-  return `Assalamu alaikum! I'd like to book a FREE trial class.\n\nName: ${$("#f-name").value}\nStudent age: ${$("#f-age").value}\nCountry: ${$("#f-country").value}\nCourse: ${$("#f-course").value}\nPreferred time: ${$("#f-time").value||"Not specified"}`;
+/* ===== FORMS -> WHATSAPP / EMAIL (no backend) ===== */
+function msg(p){
+  const age=p==="f"&&$("#f-age").value?`\nStudent age: ${$("#f-age").value}`:"";
+  return `Assalamu alaikum! I'd like to book a FREE trial class.\n\nName: ${$("#"+p+"-name").value}${age}\nCountry: ${$("#"+p+"-country").value}\nCourse: ${$("#"+p+"-course").value}\nPreferred time: ${$("#"+p+"-time").value||"Not specified"}`;
 }
-$("#form").addEventListener("submit",e=>{e.preventDefault();open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg()),"_blank")});
-$("#mailForm").addEventListener("click",e=>{
+$("#form").addEventListener("submit",e=>{e.preventDefault();open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg("f")),"_blank")});
+$("#mailForm").addEventListener("click",e=>{e.preventDefault();location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Free trial class request")+"&body="+encodeURIComponent(msg("f"))});
+
+/* ===== FREE TRIAL POPUP ===== */
+const modal=$("#trialModal");
+function openModal(){
+  modal.classList.add("open"); document.body.style.overflow="hidden";
+  try{sessionStorage.setItem("trialShown","1")}catch(e){}
+  setTimeout(()=>$("#m-name").focus({preventScroll:true}),80);
+}
+function closeModal(){modal.classList.remove("open"); document.body.style.overflow=""}
+$$("[data-close]").forEach(b=>b.addEventListener("click",closeModal));
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+function bindModalButtons(){
+  $$(".links .btn, .cta-row .btn-gold, [data-open-modal]").forEach(a=>{
+    if(a.dataset.bound)return; a.dataset.bound=1;
+    a.addEventListener("click",e=>{e.preventDefault();openModal()});
+  });
+}
+bindModalButtons();
+renderPlans();
+let seen=false; try{seen=sessionStorage.getItem("trialShown")}catch(e){}
+if(!seen){setTimeout(()=>{if(!modal.classList.contains("open"))openModal()},6000)}
+$("#mForm").addEventListener("submit",e=>{
   e.preventDefault();
-  location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Free trial class request")+"&body="+encodeURIComponent(msg());
+  open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg("m")),"_blank");
+  closeModal();
 });
 </script>
 </body>
