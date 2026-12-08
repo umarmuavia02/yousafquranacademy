@@ -404,7 +404,7 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
     <div class="play-line">
       <button class="btn btn-green" id="auto">▶ Auto-play</button>
       <button class="btn btn-green" id="stop" style="background:#8a6d1f">■ Stop</button>
-      <button class="btn btn-green" id="snd" type="button" hidden style="background:#4a6b5b">🔊 Sound off</button>
+      <button class="btn btn-green" id="snd" type="button" style="background:#4a6b5b">🔇 Sound off</button>
     </div>
   </div>
 </div></section>
@@ -589,13 +589,11 @@ secs.forEach(s=>{const a=document.createElement("a");a.href="#"+s.id;a.setAttrib
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$("#dots a").forEach((a,i)=>a.classList.toggle("on",secs[i]===e.target))}}),{rootMargin:"-50% 0px -49% 0px"});
 secs.forEach(s=>so.observe(s));
 
-/* ===== QAIDA DEMO (set QAIDA_SOUND true when audio/1.mp3 … audio/8.mp3 are ready) ===== */
-const QAIDA_SOUND=false;
+/* ===== QAIDA DEMO (sound off by default; uploads: audio/1.mp3 … audio/8.mp3) ===== */
 const LET=[["ا","Alif","ألف"],["ب","Baa","باء"],["ت","Taa","تاء"],["ث","Thaa","ثاء"],["ج","Jeem","جيم"],["ح","Haa","حاء"],["خ","Khaa","خاء"],["د","Daal","دال"]];
 const lw=$("#letters");
 LET.forEach((l,i)=>{const d=document.createElement("div");d.className="L";d.textContent=l[0];d.onclick=()=>pick(i);lw.appendChild(d)});
 let soundOn=false, actx=null;
-if(QAIDA_SOUND){$("#snd").hidden=false;soundOn=false}
 function chime(i){ /* very quiet, soft two-note tone made in the browser (no file needed) */
   try{
     actx=actx||new (window.AudioContext||window.webkitAudioContext)();
@@ -622,7 +620,7 @@ function speak(txt){ /* uses the device's Arabic voice if it has one */
   }catch(e){}
 }
 function sound(i){
-  if(!QAIDA_SOUND||!soundOn)return;
+  if(!soundOn)return;
   chime(i);
   const a=new Audio("audio/"+(i+1)+".mp3"); a.volume=.6;
   a.play().catch(()=>speak(LET[i][2]));
@@ -637,7 +635,7 @@ function pick(i){
 let timer=null;
 $("#auto").onclick=()=>{clearInterval(timer);let i=0;pick(0);timer=setInterval(()=>{i=(i+1)%LET.length;pick(i)},2200)};
 $("#stop").onclick=()=>{clearInterval(timer);try{speechSynthesis.cancel()}catch(e){}};
-$("#snd").onclick=e=>{if(!QAIDA_SOUND)return;soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 Sound on":"🔇 Sound off"};
+$("#snd").onclick=e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?"🔊 Sound on":"🔇 Sound off"};
 
 /* ===== PRICING ===== */
 const P={
