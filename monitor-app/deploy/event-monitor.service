@@ -1,0 +1,17 @@
+[Unit]
+Description=Sub-account Event Monitor
+After=network.target
+
+[Service]
+User=eventmon
+WorkingDirectory=/opt/event-monitor
+EnvironmentFile=/opt/event-monitor/.env
+ExecStart=/usr/bin/node server.js
+Restart=on-failure
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/event-monitor/data
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

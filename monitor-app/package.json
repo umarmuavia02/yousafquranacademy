@@ -1,0 +1,9 @@
+{
+  "name": "subaccount-event-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Webhook receiver and OAuth callback for the Sub-account Event Monitor Marketplace app",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=18" }
+}
