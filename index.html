@@ -237,6 +237,45 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 .wa svg{width:32px;height:32px;fill:#fff}
 @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}100%{box-shadow:0 0 0 26px rgba(37,211,102,0)}}
 
+/* GUIDE CHAT */
+.guide-wrap{position:fixed;right:20px;bottom:92px;z-index:62;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Inter,system-ui,sans-serif}
+.guide-panel{display:none;flex-direction:column;width:min(360px,calc(100vw - 28px));max-height:min(520px,calc(100dvh - 160px));background:#fffaf0;border:3px solid var(--gold);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+.guide-panel.open{display:flex;animation:mUp .35s}
+.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.guide-head b{font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+.guide-head small{display:block;font-size:.72rem;color:#cfe0d7;font-weight:400;margin-top:2px}
+.guide-close{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;flex:none}
+.guide-close:hover{background:rgba(255,255,255,.28)}
+.guide-msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fff 0%,#fffaf0 100%)}
+.guide-msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;color:var(--ink)}
+.guide-msg.bot{align-self:flex-start;background:#fff;border:1px solid #efe6cf;border-bottom-left-radius:4px}
+.guide-msg.user{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
+.guide-compose{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #efe6cf;background:#fff;border-bottom:1px solid #efe6cf}
+.guide-compose input{flex:1;min-width:0;padding:11px 14px;border:1.5px solid #e2d3a2;border-radius:999px;font:inherit;font-size:.9rem;background:#fff}
+.guide-compose input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.guide-compose button{padding:11px 16px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;flex:none}
+.guide-compose button:hover{background:var(--green2)}
+.guide-compose button:disabled{opacity:.55;cursor:not-allowed}
+.guide-typing{align-self:flex-start;font-size:.82rem;color:var(--muted);padding:0 4px}
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#fffaf0}
+.guide-chips button{padding:8px 12px;border-radius:999px;border:1.5px solid #d4c08a;background:#fff;color:var(--green);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s}
+.guide-chips button:hover{border-color:var(--gold);background:#fffdf5}
+.guide-btn-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.guide-btn{width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 8px 22px rgba(11,61,46,.45);display:grid;place-items:center;font-size:1.55rem;line-height:1;transition:.25s}
+.guide-btn:hover,.guide-btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,61,46,.5);outline:none}
+.guide-btn[aria-expanded="true"]{background:linear-gradient(135deg,#8a6d1f,var(--gold))}
+.guide-tip{position:absolute;right:calc(100% + 14px);top:50%;transform:translate(6px,-50%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,transform .3s,visibility .3s;white-space:nowrap;z-index:1}
+.guide-tip b{display:block;position:relative;padding:12px 36px 12px 14px;font-family:Inter,system-ui,sans-serif;font-size:.82rem;font-weight:600;line-height:1.4;color:var(--green);background:#fff;border:1px solid rgba(201,162,75,.55);border-radius:12px;box-shadow:0 10px 28px rgba(11,61,46,.18);max-width:min(240px,70vw);white-space:normal;text-align:left}
+.guide-tip b::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;background:#fff;border-right:1px solid rgba(201,162,75,.55);border-bottom:1px solid rgba(201,162,75,.55);transform:translateY(-50%) rotate(-45deg)}
+.guide-tip-x{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(11,61,46,.08);color:var(--green);font-size:1.15rem;line-height:1;cursor:pointer;padding:0;display:grid;place-items:center}
+.guide-tip-x:hover{background:rgba(11,61,46,.14)}
+.guide-btn-wrap.tip-show:not(.tip-off) .guide-tip{opacity:1;visibility:visible;transform:translate(0,-50%);pointer-events:auto}
+.guide-btn-wrap.tip-off .guide-tip{display:none}
+@media(max-width:1024px){
+  .guide-tip{right:calc(100% + 10px)}
+  .guide-tip b{font-size:.78rem;padding:10px 34px 10px 12px}
+}
+
 /* POPUP */
 .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(5,31,23,.75);backdrop-filter:blur(4px)}
 .modal.open{display:flex;animation:mFade .35s}
@@ -290,6 +329,9 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
   form{border-width:3px}
   input,select{font-size:16px}
   .wa{width:54px;height:54px;right:14px;bottom:14px}
+  .guide-wrap{right:14px;bottom:78px}
+  .guide-btn{width:52px;height:52px;font-size:1.4rem}
+  .guide-panel{width:calc(100vw - 28px);max-height:min(70dvh,calc(100dvh - 120px))}
   .modal{align-items:flex-end;justify-content:stretch;padding:0;overflow-y:auto}
   .m-card{display:block;width:100%;max-width:none;max-height:92dvh;margin-top:auto;border-width:0;border-top:4px solid var(--gold);border-radius:20px 20px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .m-side{display:none}
@@ -526,6 +568,25 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
   <div class="copy">© <span id="yr"></span> Yousuf Quran Academy · yousufquranacademy.com</div>
 </div></footer>
 
+<div class="guide-wrap" id="guideWrap">
+  <div class="guide-panel" id="guidePanel" role="dialog" aria-labelledby="guideTitle" aria-hidden="true">
+    <div class="guide-head">
+      <div><b id="guideTitle">Academy assistant</b></div>
+      <button type="button" class="guide-close" id="guideClose" aria-label="Close guide">×</button>
+    </div>
+    <div class="guide-msgs" id="guideMsgs" aria-live="polite"></div>
+    <form class="guide-compose" id="guideForm">
+      <input id="guideInput" type="text" maxlength="500" autocomplete="off" placeholder="Ask about courses, trial, pricing…" aria-label="Your message">
+      <button type="submit" id="guideSend">Send</button>
+    </form>
+    <div class="guide-chips" id="guideChips"></div>
+  </div>
+  <div class="guide-btn-wrap" id="guideBtnWrap">
+    <span class="guide-tip" id="guideTip" role="status" aria-live="polite"><b><button type="button" class="guide-tip-x" id="guideTipClose" aria-label="Dismiss">×</button>Questions? Chat with our academy assistant</b></span>
+    <button type="button" class="guide-btn" id="guideToggle" aria-expanded="false" aria-controls="guidePanel">💬</button>
+  </div>
+</div>
+
 <a class="wa" id="waFloat" href="#" aria-label="Chat on WhatsApp" target="_blank" rel="noopener"><svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.400 8.600 3.400 15.500c0 2.300.6 4.400 1.700 6.300L3 29l7.400-2c1.800 1 3.800 1.500 5.800 1.500 6.900 0 12.500-5.600 12.500-12.500S22.900 3 16 3zm6.300 17.500c-.3.800-1.600 1.500-2.200 1.600-.6.100-1.300.1-2.100-.1-.5-.2-1.100-.4-1.900-.7-3.300-1.400-5.400-4.700-5.600-4.900-.2-.2-1.300-1.700-1.300-3.200s.8-2.300 1.100-2.600c.3-.3.600-.4.800-.4h.6c.2 0 .5-.1.7.5l1 2.400c.1.200.1.400 0 .6l-.4.600-.5.500c-.2.200-.3.400-.1.700.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.400 2.400 1.500.3.200.5.100.7-.1l1-1.200c.2-.3.400-.2.700-.1l2.200 1c.3.100.5.200.6.300.1.200.1.800-.2 1.500z"/></svg></a>
 
 <!-- FREE TRIAL POPUP -->
@@ -557,6 +618,7 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 /* ===== EDIT THESE LINES ===== */
 const WHATSAPP = "923184526131";                 // your number, country code first, no + or spaces
 const EMAIL    = "info@yousufquranacademy.com";  // your Cloudflare-routed email
+const GUIDE_LLM_URL = "https://yousafquranacademy-chat.umaryousaf123456.workers.dev";
 /* ============================ */
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -564,6 +626,213 @@ $("#yr").textContent=new Date().getFullYear();
 $("#waLink").textContent="+"+WHATSAPP; $("#waLink").href="https://wa.me/"+WHATSAPP;
 $("#mailLink").href="mailto:"+EMAIL; $("#mailLink").textContent=EMAIL;
 $("#waFloat").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assalamu alaikum, I would like to book a free trial class.");
+
+/* ===== VISITOR GUIDE CHAT ===== */
+const guidePanel=$("#guidePanel"), guideMsgs=$("#guideMsgs"), guideChips=$("#guideChips"), guideToggle=$("#guideToggle");
+const GUIDE_WA=()=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assalamu alaikum, I have a question about online Quran classes.");
+const GUIDE_TOPICS={
+  menu:{text:"Assalamu alaikum! I'm the assistant for <b>Yousuf Quran Academy</b>. Ask in your own words about courses, ages, pricing, or the free trial — I only use academy information, not the open internet.",chips:[
+    {label:"Book a free trial",pick:"trial"},
+    {label:"Which course fits me?",pick:"courses"},
+    {label:"Pricing & plans",pick:"pricing"},
+    {label:"How online classes work",pick:"online"},
+    {label:"Class times & time zones",pick:"times"},
+    {label:"Talk to us on WhatsApp",action:"wa"}
+  ]},
+  trial:{text:"<b>Free trial class</b> — meet your teacher on Zoom or Google Meet, get a level check, and see how we teach. No payment and no obligation.<br><br>I can open the booking form for you, or scroll to the contact section.",chips:[
+    {label:"Open booking form",action:"modal"},
+    {label:"Go to contact form",action:"hash",hash:"#trial"},
+    {label:"WhatsApp to book",action:"wa"},
+    {label:"Main menu",pick:"menu"}
+  ]},
+  courses:{text:"We offer three paths:<br><br><b>Noorani Qaida</b> — reading foundation (beginners).<br><b>Nazira</b> — Quran recitation with Tajweed.<br><b>Hifz</b> — memorization (usually after fluent reading).<br><br>Not sure? Your teacher will advise after the free assessment.",chips:[
+    {label:"See course details",action:"hash",hash:"#courses"},
+    {label:"Try the Qaida demo",action:"hash",hash:"#demo"},
+    {label:"Book free assessment",action:"modal"},
+    {label:"Main menu",pick:"menu"}
+  ]},
+  pricing:{text:"Plans are monthly, one-on-one, with live classes on Zoom or Meet. You can switch between Qaida/Nazira and Hifz plans and currencies (USD, GBP, CAD, AUD) on the pricing section.<br><br>Sibling discounts are available — ask on WhatsApp.",chips:[
+    {label:"View pricing",action:"hash",hash:"#pricing"},
+    {label:"Book free trial first",action:"modal"},
+    {label:"Main menu",pick:"menu"}
+  ]},
+  online:{text:"<b>What you need:</b> laptop, tablet or phone, internet, and Zoom or Google Meet.<br><br>A quiet spot is enough. We share the Quran/Qaida on screen — you don't need your own book to start.<br><br>Family members are welcome to sit in and watch.",chips:[
+    {label:"Read FAQ",action:"hash",hash:"#faq"},
+    {label:"Meet our teachers",action:"hash",hash:"#teachers"},
+    {label:"Book free trial",action:"modal"},
+    {label:"Main menu",pick:"menu"}
+  ]},
+  times:{text:"Classes are scheduled around <b>your</b> timezone. We teach students in the UK, USA, Canada, Australia and worldwide.<br><br>On the home page you'll see live clock examples for common zones. Tell us your preferred days (evenings, weekends, etc.) when you book.",chips:[
+    {label:"See world clocks",action:"hash",hash:"#how"},
+    {label:"Book with preferred time",action:"modal"},
+    {label:"WhatsApp us",action:"wa"},
+    {label:"Main menu",pick:"menu"}
+  ]}
+};
+function guideAppend(role,text){
+  const d=document.createElement("div");
+  d.className="guide-msg "+role;
+  d.innerHTML=role==="bot"?text:text.replace(/</g,"&lt;");
+  guideMsgs.appendChild(d);
+  guideMsgs.scrollTop=guideMsgs.scrollHeight;
+}
+function guideRenderChips(chips){
+  guideChips.innerHTML="";
+  chips.forEach(c=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.textContent=c.label;
+    b.onclick=()=>guidePick(c);
+    guideChips.appendChild(b);
+  });
+}
+function guidePick(c){
+  if(GUIDE_LLM_URL&&!c.action){guideSendMessage(c.label);return}
+  guideAppend("user",c.label);
+  if(c.pick){
+    setTimeout(()=>{
+      const t=GUIDE_TOPICS[c.pick];
+      guideAppend("bot",t.text);
+      guideRenderChips(t.chips);
+    },280);
+    return;
+  }
+  if(c.action==="modal"){setTimeout(()=>{guideAppend("bot","Opening the free trial form…");guideRenderChips(GUIDE_TOPICS.trial.chips);typeof openModal==="function"&&openModal()},320);return}
+  if(c.action==="hash"){setTimeout(()=>{guideAppend("bot","Scrolling there now — you can come back to this chat anytime.");guideRenderChips(GUIDE_TOPICS.menu.chips);location.hash=c.hash},280);return}
+  if(c.action==="wa"){setTimeout(()=>{guideAppend("bot","Opening WhatsApp so you can chat with our team directly.");guideRenderChips([{label:"Main menu",pick:"menu"}]);open(GUIDE_WA(),"_blank")},280);return}
+}
+function guideTipDismiss(){const w=$("#guideBtnWrap");w.classList.remove("tip-show");w.classList.add("tip-off");try{localStorage.setItem("guideTipDismissed","1")}catch(e){}}
+function guideTipInit(){const w=$("#guideBtnWrap");try{if(localStorage.getItem("guideTipDismissed")){w.classList.add("tip-off");return}}catch(e){}w.classList.add("tip-show")}
+function guideOpen(){
+  guidePanel.classList.add("open");
+  guidePanel.setAttribute("aria-hidden","false");
+  guideToggle.setAttribute("aria-expanded","true");
+  guideTipDismiss();
+  if(!guideMsgs.children.length){
+    const t=GUIDE_TOPICS.menu;
+    guideAppend("bot",t.text);
+    guideRenderChips(t.chips);
+  }
+  setTimeout(()=>$("#guideInput").focus({preventScroll:true}),120);
+}
+function guideCloseFn(){
+  guidePanel.classList.remove("open");
+  guidePanel.setAttribute("aria-hidden","true");
+  guideToggle.setAttribute("aria-expanded","false");
+}
+guideToggle.onclick=()=>guidePanel.classList.contains("open")?guideCloseFn():guideOpen();
+$("#guideTipClose").onclick=e=>{e.preventDefault();e.stopPropagation();guideTipDismiss()};
+guideTipInit();
+$("#guideClose").onclick=guideCloseFn;
+addEventListener("keydown",e=>{if(e.key==="Escape"&&guidePanel.classList.contains("open"))guideCloseFn()});
+
+const GUIDE_STOP=new Set(["a","an","the","is","are","am","do","does","did","can","could","i","we","my","me","our","for","to","and","or","in","on","at","of","it","be","you","your","what","how","when","where","who","why","about","tell","please","want","know","get","any","there","this","that","with"]);
+const GUIDE_KB=[
+  {id:"trial",keys:["trial","free","book","booking","demo","assessment","obligation","payment","signup","register"],phrases:["free trial","book class","no payment","book a trial","claim trial"],a:"Book through the contact form or WhatsApp. We schedule a <b>free one-on-one class</b> with a teacher, who checks the student's level and explains the plan. There is <b>no payment and no obligation</b>.",chips:"trial"},
+  {id:"courses",keys:["course","courses","qaida","noorani","nazira","recitation","hifz","memorization","memorise","memorize","tajweed","beginner","reading","foundation","which","path"],phrases:["which course","noorani qaida","learn to read"],a:"We offer three paths: <b>Noorani Qaida</b> (reading foundation for beginners), <b>Nazira</b> (Quran recitation with Tajweed), and <b>Hifz-ul-Quran</b> (memorization — usually after fluent reading). After the free trial, your teacher will suggest the right starting point.",chips:"courses"},
+  {id:"age",keys:["age","child","children","kid","kids","adult","adults","teen","toddler","son","daughter","young","limit","eligible"],phrases:["how old","who can join","year old","years old","old enough","my child","my son","my daughter"],a:"__AGE__",chips:"courses"},
+  {id:"countries",keys:["country","countries","uk","usa","us","america","canada","australia","worldwide","international","abroad","norway","ireland","zealand"],phrases:["which countries","teach in uk"],a:"We teach students <b>worldwide</b>, including the UK, USA, Canada and Australia. Class times are arranged to suit <b>your time zone</b>.",chips:"times"},
+  {id:"online",keys:["online","zoom","meet","google","laptop","tablet","phone","internet","equipment","need","device","wifi"],phrases:["what do i need","join classes"],a:"You need a laptop, tablet or phone with internet, and <b>Zoom or Google Meet</b>. A quiet corner is enough. We share the Quran and Qaida on screen — you do not need your own book to start.",chips:"online"},
+  {id:"oneonone",keys:["one","1-on-1","one-on-one","private","group","individual","attention"],phrases:["one on one","group class"],a:"Yes — every class is <b>live and one-on-one</b>, so the teacher's full attention is on you or your child.",chips:"online"},
+  {id:"parents",keys:["parent","parents","sit","watch","family","mother","father"],phrases:["sit in","family members"],a:"Family members are welcome to sit in, especially for younger children. We encourage parents to join.",chips:"online"},
+  {id:"schedule",keys:["time","times","schedule","day","days","week","evening","morning","weekend","timezone","zone","timing","flexible"],phrases:["class times","choose days"],a:"You can choose from <b>2 to 5 days per week</b> and tell us your preferred times. Teachers are based in Pakistan and teach at times that suit families abroad (evenings, weekends, etc.).",chips:"times"},
+  {id:"pay",keys:["pay","payment","fee","fees","cost","price","pricing","monthly","discount","sibling","currency","usd","gbp","cad","aud","dollar","pound"],phrases:["how much","how do i pay"],a:"__PRICING__",chips:"pricing"},
+  {id:"teachers",keys:["teacher","teachers","qari","yousuf","ghayur","umar","muavia","maulana","certified","experience","founder"],phrases:["who teaches","our teachers"],a:"Our teachers include <b>Qari Muhammad Yousuf</b> (founder, ~30 years teaching, ~15 years online), <b>Maulana Ghayur Abbas</b> (~10 years online), and <b>Muhammad Umar Muavia</b> (3–5 years Quran teaching). All classes are one-on-one with experienced teachers.",chips:"online"},
+  {id:"how",keys:["work","works","steps","process","journey","start"],phrases:["how it works","four steps"],a:"<b>1)</b> Book a free trial (form or WhatsApp). <b>2)</b> Meet your teacher on Zoom/Meet for a level check. <b>3)</b> Choose your monthly plan and days per week. <b>4)</b> Regular live classes with progress updates.",chips:"menu"},
+  {id:"contact",keys:["contact","whatsapp","email","message","call","reach","speak","human","person"],phrases:["talk to someone","phone number"],a:"WhatsApp <b>+"+WHATSAPP+"</b> or email <b>"+EMAIL+"</b>. We reply on WhatsApp to arrange your free trial. For anything beyond this website, please message our team directly.",chips:"trial"},
+  {id:"academy",keys:["yousuf","academy","yousaf","who","what","yousufquranacademy"],phrases:["what is this","about academy"],a:"<b>Yousuf Quran Academy</b> offers live one-on-one online Quran classes: Noorani Qaida, Nazira recitation and Hifz memorization, for students in the UK, USA, Canada, Australia and worldwide. Every plan starts with a <b>free trial class</b>.",chips:"menu"},
+  {id:"salam",keys:["salam","assalamu","alaikum","hello","hi","hey","greetings"],phrases:["assalamu alaikum"],a:"Wa alaikum assalam! Welcome to Yousuf Quran Academy. Ask me about courses, the free trial, pricing, or how online classes work.",chips:"menu"}
+];
+function guideNorm(s){return s.toLowerCase().replace(/[^\w\s']/g," ").replace(/\s+/g," ").trim()}
+function guideTokens(s){return guideNorm(s).split(" ").filter(w=>w.length>1&&!GUIDE_STOP.has(w))}
+function guidePricingAnswer(){
+  const qn=P.qn, hz=P.hifz, S=SYM;
+  return "<b>Monthly pricing</b> (one-on-one live classes; prices may be updated):<br><br>"+
+    "<b>Qaida & Nazira</b> — Starter "+S.USD+qn.USD[0]+", Standard "+S.USD+qn.USD[1]+", Intensive "+S.USD+qn.USD[2]+" (USD/month; 8/12/20 classes).<br>"+
+    "<b>Hifz</b> — Part-time "+S.USD+hz.USD[0]+", Standard "+S.USD+hz.USD[1]+", Intensive "+S.USD+hz.USD[2]+" (USD/month).<br><br>"+
+    "You can switch USD, GBP, CAD and AUD on the pricing section. <b>Sibling discount</b> — ask on WhatsApp. Payment options are shared after your trial; you only pay if you continue.";
+}
+function guideAgeIntent(q){
+  const n=guideNorm(q);
+  return /\b\d{1,2}\s*(?:year|yr)s?\s*old\b/.test(n)||
+    /\b(child|children|kid|kids|toddler|son|daughter|boy|girl)\b/.test(n)||
+    /\bhow\s+old\b/.test(n)||/\bwho\s+can\s+join\b/.test(n);
+}
+function guideAgeAnswer(q){
+  const base="We teach learners of <b>every age</b> — children, teens and adults. Many children begin <b>Noorani Qaida</b> around 4 or 5; adults often start from the beginning too. After a <b>free trial</b>, the teacher will suggest the right course and pace for the student.";
+  const m=guideNorm(q).match(/\b(\d{1,2})\s*(?:year|yr)s?\s*old\b/);
+  if(m){
+    const yrs=+m[1];
+    if(yrs>=4)return "<b>Yes</b> — a <b>"+yrs+"-year-old</b> can join. "+base;
+    return "We often start children on Qaida around <b>4 or 5</b>. For a <b>"+yrs+"-year-old</b>, book a <b>free trial</b> so the teacher can say if now is a good time and how a parent can sit in during class.<br><br>"+base;
+  }
+  return "<b>Yes</b> — children can join. "+base;
+}
+function guideScoreEntry(q,entry){
+  const nq=guideNorm(q), tok=guideTokens(q);
+  let score=0;
+  (entry.phrases||[]).forEach(p=>{if(nq.includes(guideNorm(p)))score+=12});
+  entry.keys.forEach(k=>{
+    if(k.length<=3){if(nq.split(/\s+/).includes(k))score+=3}
+    else if(nq.includes(k))score+=3;
+  });
+  tok.forEach(t=>{entry.keys.forEach(k=>{if(k===t)score+=2})});
+  if(entry.id==="age"&&guideAgeIntent(q))score+=25;
+  return score;
+}
+function guideEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")}
+let guideLlmHistory=[];
+function guideThinkingEl(){
+  const thinking=document.createElement("div");
+  thinking.className="guide-typing";thinking.id="guideThinking";
+  thinking.textContent="One moment…";
+  guideMsgs.appendChild(thinking);guideMsgs.scrollTop=guideMsgs.scrollHeight;
+  return thinking;
+}
+function guideFinish(thinking,html,chipsKey){
+  if(thinking)thinking.remove();
+  guideAppend("bot",html);
+  guideRenderChips(GUIDE_TOPICS[chipsKey||"menu"].chips);
+}
+function guideAnswerFromKb(q){
+  let best=null,bestScore=0;
+  GUIDE_KB.forEach(e=>{const s=guideScoreEntry(q,e);if(s>bestScore){bestScore=s;best=e}});
+  const MIN=4;
+  if(!best||bestScore<MIN){
+    return {html:"I only answer questions about <b>Yousuf Quran Academy</b> using information from this website (courses, free trial, pricing, teachers, online classes, and timings). I can't help with that topic.<br><br>Try rephrasing, use the quick buttons below, or <b>WhatsApp</b> our team for a personal reply.",chips:"menu"};
+  }
+  let a=best.a;
+  if(a==="__PRICING__")a=guidePricingAnswer();
+  else if(a==="__AGE__")a=guideAgeAnswer(q);
+  return {html:a,chips:best.chips||"menu"};
+}
+function guideReplyKbAsync(q,thinking){
+  setTimeout(()=>{const r=guideAnswerFromKb(q);guideFinish(thinking,r.html,r.chips)},350);
+}
+async function guideReplyFromLlm(q,thinking){
+  try{
+    const res=await fetch(GUIDE_LLM_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:guideLlmHistory})});
+    const data=await res.json().catch(()=>({}));
+    if(!res.ok)throw new Error(data.error||"Request failed");
+    const reply=data.reply;
+    guideLlmHistory.push({role:"user",content:q},{role:"assistant",content:reply});
+    if(guideLlmHistory.length>16)guideLlmHistory=guideLlmHistory.slice(-16);
+    guideFinish(thinking,guideEsc(reply),"menu");
+  }catch(err){
+    const fb=guideAnswerFromKb(q);
+    guideFinish(thinking,fb.html,fb.chips);
+  }
+}
+function guideSendMessage(raw){
+  const q=raw.trim();
+  if(!q)return;
+  if(q.length>500){guideAppend("bot","Please keep your message shorter (500 characters max).");guideRenderChips(GUIDE_TOPICS.menu.chips);return}
+  guideAppend("user",q);
+  const thinking=guideThinkingEl();
+  if(GUIDE_LLM_URL)guideReplyFromLlm(q,thinking);
+  else guideReplyKbAsync(q,thinking);
+}
+$("#guideForm").addEventListener("submit",e=>{e.preventDefault();const inp=$("#guideInput");const v=inp.value;inp.value="";guideSendMessage(v);inp.focus()});
 
 /* country + course lists (shared by both forms) */
 const COUNTRIES=["United Kingdom","United States","Canada","Australia","New Zealand","Ireland","United Arab Emirates","Saudi Arabia","Norway","Germany","Other country (worldwide)"];
