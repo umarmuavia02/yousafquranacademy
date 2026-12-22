@@ -645,7 +645,7 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 /* ===== EDIT THESE LINES ===== */
 const WHATSAPP = "923184526131";                 // your number, country code first, no + or spaces
 const EMAIL    = "info@yousufquranacademy.com";  // your Cloudflare-routed email
-const GUIDE_LLM_URL = "https://yousafquranacademy-chat.umaryousaf123456.workers.dev";
+const GUIDE_LLM_URL = "https://chat.yousufquranacademy.com";
 /* ============================ */
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -775,14 +775,15 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&guidePanel.classList.contain
 const GUIDE_STOP=new Set(["a","an","the","is","are","am","do","does","did","can","could","i","we","my","me","our","for","to","and","or","in","on","at","of","it","be","you","your","what","how","when","where","who","why","about","tell","please","want","know","get","any","there","this","that","with"]);
 const GUIDE_KB=[
   {id:"trial",keys:["trial","free","book","booking","demo","assessment","obligation","payment","signup","register"],phrases:["free trial","book class","no payment","book a trial","claim trial"],a:"Book through the contact form or WhatsApp. We schedule a <b>free one-on-one class</b> with a teacher, who checks the student's level and explains the plan. There is <b>no payment and no obligation</b>.",chips:"trial"},
-  {id:"courses",keys:["course","courses","qaida","noorani","nazira","recitation","hifz","memorization","memorise","memorize","tajweed","beginner","reading","foundation","which","path"],phrases:["which course","noorani qaida","learn to read"],a:"We offer three paths: <b>Noorani Qaida</b> (reading foundation for beginners), <b>Nazira</b> (Quran recitation with Tajweed), and <b>Hifz-ul-Quran</b> (memorization — usually after fluent reading). After the free trial, your teacher will suggest the right starting point.",chips:"courses"},
+  {id:"courses",keys:["course","courses","qaida","noorani","nazira","recitation","tajweed","beginner","reading","foundation","which","path"],phrases:["which course","three paths","learn to read"],a:"We offer three paths: <b>Noorani Qaida</b> (reading foundation for beginners), <b>Nazira</b> (Quran recitation with Tajweed), and <b>Hifz-ul-Quran</b> (memorization — usually after fluent reading). After the free trial, your teacher will suggest the right starting point.",chips:"courses"},
+  {id:"hifz",keys:["hifz","hifiz","hefz","memorization","memorise","memorize","sabaq","manzil"],phrases:["hifz program","hifz ul quran","hifz-ul-quran","memorize quran","memorisation"],a:"__HIFZ__",chips:"pricing"},
   {id:"age",keys:["age","child","children","kid","kids","adult","adults","teen","toddler","son","daughter","young","limit","eligible"],phrases:["how old","who can join","year old","years old","old enough","my child","my son","my daughter"],a:"__AGE__",chips:"courses"},
   {id:"countries",keys:["country","countries","uk","usa","us","america","canada","australia","worldwide","international","abroad","norway","ireland","zealand"],phrases:["which countries","teach in uk"],a:"We teach students <b>worldwide</b>, including the UK, USA, Canada and Australia. Class times are arranged to suit <b>your time zone</b>.",chips:"times"},
   {id:"online",keys:["online","zoom","meet","google","laptop","tablet","phone","internet","equipment","need","device","wifi"],phrases:["what do i need","join classes"],a:"You need a laptop, tablet or phone with internet, and <b>Zoom or Google Meet</b>. A quiet corner is enough. We share the Quran and Qaida on screen — you do not need your own book to start.",chips:"online"},
   {id:"oneonone",keys:["one","1-on-1","one-on-one","private","group","individual","attention"],phrases:["one on one","group class"],a:"Yes — every class is <b>live and one-on-one</b>, so the teacher's full attention is on you or your child.",chips:"online"},
   {id:"parents",keys:["parent","parents","sit","watch","family","mother","father"],phrases:["sit in","family members"],a:"Family members are welcome to sit in, especially for younger children. We encourage parents to join.",chips:"online"},
   {id:"schedule",keys:["time","times","schedule","day","days","week","evening","morning","weekend","timezone","zone","timing","flexible"],phrases:["class times","choose days"],a:"You can choose from <b>2 to 5 days per week</b> and tell us your preferred times. Teachers are based in Pakistan and teach at times that suit families abroad (evenings, weekends, etc.).",chips:"times"},
-  {id:"pay",keys:["pay","payment","fee","fees","cost","price","pricing","monthly","discount","sibling","currency","usd","gbp","cad","aud","dollar","pound"],phrases:["how much","how do i pay"],a:"__PRICING__",chips:"pricing"},
+  {id:"pay",keys:["pay","payment","fee","fees","cost","price","pricing","monthly","discount","sibling","currency","usd","gbp","cad","aud","dollar","pound"],phrases:["how much","how do i pay","price of","cost of"],a:"__PRICING__",chips:"pricing"},
   {id:"teachers",keys:["teacher","teachers","qari","yousuf","ghayur","umar","muavia","maulana","certified","experience","founder"],phrases:["who teaches","our teachers"],a:"Our teachers include <b>Qari Muhammad Yousuf</b> (founder, ~30 years teaching, ~15 years online), <b>Maulana Ghayur Abbas</b> (~10 years online), and <b>Muhammad Umar Muavia</b> (3–5 years Quran teaching). All classes are one-on-one with experienced teachers.",chips:"online"},
   {id:"how",keys:["work","works","steps","process","journey","start"],phrases:["how it works","four steps"],a:"<b>1)</b> Book a free trial (form or WhatsApp). <b>2)</b> Meet your teacher on Zoom/Meet for a level check. <b>3)</b> Choose your monthly plan and days per week. <b>4)</b> Regular live classes with progress updates.",chips:"menu"},
   {id:"contact",keys:["contact","whatsapp","email","message","call","reach","speak","human","person"],phrases:["talk to someone","phone number"],a:"WhatsApp <b>+"+WHATSAPP+"</b> or email <b>"+EMAIL+"</b>. We reply on WhatsApp to arrange your free trial. For anything beyond this website, please message our team directly.",chips:"trial"},
@@ -791,6 +792,19 @@ const GUIDE_KB=[
 ];
 function guideNorm(s){return s.toLowerCase().replace(/[^\w\s']/g," ").replace(/\s+/g," ").trim()}
 function guideTokens(s){return guideNorm(s).split(" ").filter(w=>w.length>1&&!GUIDE_STOP.has(w))}
+function guidePriceIntent(q){return /\b(price|prices|pricing|cost|fee|fees|how much|monthly|charge|charges)\b/i.test(q)}
+function guideTopicHifz(q){return /\b(hifz|hifiz|hefz|memoris|memoriz)\b/i.test(q)}
+function guideHifzProgramAnswer(){
+  return "<b>Hifz-ul-Quran</b> is our memorization programme: new lesson (sabaq), recent revision (sabqi), and long-term revision (manzil). Classes are <b>one-on-one</b> on Zoom or Google Meet, with Tajweed-accurate memorization and regular review.<br><br>We usually begin Hifz once reading is fluent — your teacher will advise after a <b>free trial</b>.";
+}
+function guideHifzPricingAnswer(){
+  const hz=P.hifz, S=SYM;
+  return "<b>Hifz monthly plans</b> (USD, one-on-one; switch GBP/CAD/AUD on the Fees section):<br><br>"+
+    "Part-time — "+S.USD+hz.USD[0]+"/mo (12 classes, 3 days/week)<br>"+
+    "Standard — "+S.USD+hz.USD[1]+"/mo (16 classes, 4 days/week)<br>"+
+    "Intensive — "+S.USD+hz.USD[2]+"/mo (20 classes, 5 days/week)<br><br>"+
+    "About 30–45 minutes per class. Sibling discount on WhatsApp. Free trial first — no payment until you continue.";
+}
 function guidePricingAnswer(){
   const qn=P.qn, hz=P.hifz, S=SYM;
   return "<b>Monthly pricing</b> (one-on-one live classes; prices may be updated):<br><br>"+
@@ -824,6 +838,10 @@ function guideScoreEntry(q,entry){
   });
   tok.forEach(t=>{entry.keys.forEach(k=>{if(k===t)score+=2})});
   if(entry.id==="age"&&guideAgeIntent(q))score+=25;
+  if(entry.id==="hifz"&&guideTopicHifz(q))score+=20;
+  if(entry.id==="pay"&&guidePriceIntent(q))score+=15;
+  if(entry.id==="courses"&&guidePriceIntent(q))score-=15;
+  if(entry.id==="courses"&&guideTopicHifz(q))score-=10;
   return score;
 }
 function guideEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")}
@@ -841,6 +859,16 @@ function guideFinish(thinking,html,chipsKey){
   guideRenderChips(GUIDE_TOPICS[chipsKey||"menu"].chips);
 }
 function guideAnswerFromKb(q){
+  const hifz=guideTopicHifz(q), price=guidePriceIntent(q);
+  if(hifz&&price){
+    return {html:guideHifzProgramAnswer()+"<br><br>"+guideHifzPricingAnswer(),chips:"pricing"};
+  }
+  if(hifz&&!price){
+    return {html:guideHifzProgramAnswer(),chips:"pricing"};
+  }
+  if(price&&!hifz&&/\b(hifz|hifiz)\b/i.test(q)){
+    return {html:guideHifzPricingAnswer(),chips:"pricing"};
+  }
   let best=null,bestScore=0;
   GUIDE_KB.forEach(e=>{const s=guideScoreEntry(q,e);if(s>bestScore){bestScore=s;best=e}});
   const MIN=4;
@@ -850,14 +878,30 @@ function guideAnswerFromKb(q){
   let a=best.a;
   if(a==="__PRICING__")a=guidePricingAnswer();
   else if(a==="__AGE__")a=guideAgeAnswer(q);
+  else if(a==="__HIFZ__")a=guideHifzProgramAnswer();
+  if(price&&best.id==="hifz")a=guideHifzProgramAnswer()+"<br><br>"+guideHifzPricingAnswer();
   return {html:a,chips:best.chips||"menu"};
 }
 function guideReplyKbAsync(q,thinking){
   setTimeout(()=>{const r=guideAnswerFromKb(q);guideFinish(thinking,r.html,r.chips)},350);
 }
+async function guideFetchChat(payload){
+  const opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),mode:"cors",credentials:"omit"};
+  let lastErr;
+  for(let attempt=0;attempt<3;attempt++){
+    try{
+      const res=await fetch(GUIDE_LLM_URL,opts);
+      return res;
+    }catch(e){
+      lastErr=e;
+      if(attempt<2)await new Promise(r=>setTimeout(r,600*(attempt+1)));
+    }
+  }
+  throw lastErr;
+}
 async function guideReplyFromLlm(q,thinking){
   try{
-    const res=await fetch(GUIDE_LLM_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:guideLlmHistory})});
+    const res=await guideFetchChat({message:q,history:guideLlmHistory});
     const data=await res.json().catch(()=>({}));
     if(!res.ok)throw new Error(data.error||"Request failed");
     const reply=data.reply;

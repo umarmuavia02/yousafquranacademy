@@ -1,6 +1,11 @@
 name = "yousafquranacademy-chat"
 main = "worker.js"
 compatibility_date = "2024-11-01"
+workers_dev = true
+
+[[routes]]
+pattern = "chat.yousufquranacademy.com"
+custom_domain = true
 
 # Secrets (never commit):
 #   npx wrangler secret put GEMINI_API_KEY
