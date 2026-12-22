@@ -260,6 +260,17 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 .guide-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#fffaf0}
 .guide-chips button{padding:8px 12px;border-radius:999px;border:1.5px solid #d4c08a;background:#fff;color:var(--green);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s}
 .guide-chips button:hover{border-color:var(--gold);background:#fffdf5}
+.guide-book{display:none;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid #efe6cf;background:#fff;border-bottom:1px solid #efe6cf;max-height:min(42vh,280px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.guide-book.open{display:flex}
+.guide-book h4{font-size:.88rem;font-weight:600;color:var(--green);margin:0 0 4px}
+.guide-book p{font-size:.78rem;color:var(--muted);margin:0 0 6px}
+.guide-book label{font-size:.72rem;font-weight:600;color:var(--green);display:block;margin-bottom:3px}
+.guide-book input,.guide-book select{width:100%;padding:9px 11px;border:1.5px solid #e2d3a2;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.guide-book input:focus,.guide-book select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.guide-book .g-actions{display:flex;gap:8px;margin-top:6px}
+.guide-book .g-actions button{flex:1;padding:10px 12px;border-radius:999px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;border:0}
+.guide-book .g-send{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2108}
+.guide-book .g-cancel{background:#eee;color:var(--muted)}
 .guide-btn-wrap{position:relative;display:flex;align-items:center;justify-content:center}
 .guide-btn{width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 8px 22px rgba(11,61,46,.45);display:grid;place-items:center;font-size:1.55rem;line-height:1;transition:.25s}
 .guide-btn:hover,.guide-btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,61,46,.5);outline:none}
@@ -575,6 +586,22 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
       <button type="button" class="guide-close" id="guideClose" aria-label="Close guide">×</button>
     </div>
     <div class="guide-msgs" id="guideMsgs" aria-live="polite"></div>
+    <form class="guide-book" id="guideBookForm">
+      <h4>Book your free trial</h4>
+      <p>We'll open WhatsApp with your details — tap Send there to confirm.</p>
+      <label for="g-name">Your name</label>
+      <input id="g-name" required autocomplete="name" placeholder="e.g. Fatima Khan">
+      <label for="g-country">Country</label>
+      <select id="g-country"></select>
+      <label for="g-course">Course</label>
+      <select id="g-course"></select>
+      <label for="g-time">Preferred time (optional)</label>
+      <input id="g-time" placeholder="e.g. weekends, evenings">
+      <div class="g-actions">
+        <button type="button" class="g-cancel" id="guideBookCancel">Cancel</button>
+        <button type="submit" class="g-send">Send on WhatsApp →</button>
+      </div>
+    </form>
     <form class="guide-compose" id="guideForm">
       <input id="guideInput" type="text" maxlength="500" autocomplete="off" placeholder="Ask about courses, trial, pricing…" aria-label="Your message">
       <button type="submit" id="guideSend">Send</button>
@@ -631,18 +658,18 @@ $("#waFloat").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assala
 const guidePanel=$("#guidePanel"), guideMsgs=$("#guideMsgs"), guideChips=$("#guideChips"), guideToggle=$("#guideToggle");
 const GUIDE_WA=()=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assalamu alaikum, I have a question about online Quran classes.");
 const GUIDE_TOPICS={
-  menu:{text:"Assalamu alaikum! I'm the assistant for <b>Yousuf Quran Academy</b>. Ask in your own words about courses, ages, pricing, or the free trial — I only use academy information, not the open internet.",chips:[
-    {label:"Book a free trial",pick:"trial"},
+  menu:{text:"Assalamu alaikum! I'm the assistant for <b>Yousuf Quran Academy</b>. Ask about courses, ages, pricing, or book a free trial using the form in this chat.",chips:[
+    {label:"Book a free trial",action:"guidebook"},
     {label:"Which course fits me?",pick:"courses"},
     {label:"Pricing & plans",pick:"pricing"},
     {label:"How online classes work",pick:"online"},
     {label:"Class times & time zones",pick:"times"},
     {label:"Talk to us on WhatsApp",action:"wa"}
   ]},
-  trial:{text:"<b>Free trial class</b> — meet your teacher on Zoom or Google Meet, get a level check, and see how we teach. No payment and no obligation.<br><br>I can open the booking form for you, or scroll to the contact section.",chips:[
-    {label:"Open booking form",action:"modal"},
-    {label:"Go to contact form",action:"hash",hash:"#trial"},
-    {label:"WhatsApp to book",action:"wa"},
+  trial:{text:"<b>Free trial class</b> — meet your teacher on Zoom or Google Meet, get a level check, and see how we teach. No payment and no obligation.<br><br>Use the <b>booking form in this chat</b>, or message us on WhatsApp.",chips:[
+    {label:"Book in this chat",action:"guidebook"},
+    {label:"Full form on page",action:"hash",hash:"#trial"},
+    {label:"WhatsApp only",action:"wa"},
     {label:"Main menu",pick:"menu"}
   ]},
   courses:{text:"We offer three paths:<br><br><b>Noorani Qaida</b> — reading foundation (beginners).<br><b>Nazira</b> — Quran recitation with Tajweed.<br><b>Hifz</b> — memorization (usually after fluent reading).<br><br>Not sure? Your teacher will advise after the free assessment.",chips:[
@@ -686,9 +713,28 @@ function guideRenderChips(chips){
     guideChips.appendChild(b);
   });
 }
+function guideShowBookForm(){
+  const f=$("#guideBookForm");
+  f.classList.add("open");
+  setTimeout(()=>{try{$("#g-name").focus({preventScroll:true})}catch(e){}},80);
+  guideMsgs.scrollTop=guideMsgs.scrollHeight;
+}
+function guideHideBookForm(){const f=$("#guideBookForm");f.classList.remove("open");f.reset()}
+function guideMaybeBookIntent(q){
+  const n=q.toLowerCase();
+  return(/\b(book|booking|schedule|sign\s*up|register)\b/.test(n)&&/\b(trial|class|free)\b/.test(n))||/\b(i want|i'd like|yes).{0,30}(trial|book)/i.test(q);
+}
 function guidePick(c){
   if(GUIDE_LLM_URL&&!c.action){guideSendMessage(c.label);return}
   guideAppend("user",c.label);
+  if(c.action==="guidebook"){
+    setTimeout(()=>{
+      guideAppend("bot","Fill in your details below — we'll open <b>WhatsApp</b> with your free trial request ready to send.");
+      guideShowBookForm();
+      guideRenderChips([{label:"Main menu",pick:"menu"}]);
+    },220);
+    return;
+  }
   if(c.pick){
     setTimeout(()=>{
       const t=GUIDE_TOPICS[c.pick];
@@ -827,6 +873,13 @@ function guideSendMessage(raw){
   const q=raw.trim();
   if(!q)return;
   if(q.length>500){guideAppend("bot","Please keep your message shorter (500 characters max).");guideRenderChips(GUIDE_TOPICS.menu.chips);return}
+  if(guideMaybeBookIntent(q)){
+    guideAppend("user",q);
+    guideAppend("bot","I'd be happy to help you book a <b>free trial</b>. Please fill in the short form below — we'll open WhatsApp with your details.");
+    guideShowBookForm();
+    guideRenderChips(GUIDE_TOPICS.menu.chips);
+    return;
+  }
   guideAppend("user",q);
   const thinking=guideThinkingEl();
   if(GUIDE_LLM_URL)guideReplyFromLlm(q,thinking);
@@ -837,9 +890,20 @@ $("#guideForm").addEventListener("submit",e=>{e.preventDefault();const inp=$("#g
 /* country + course lists (shared by both forms) */
 const COUNTRIES=["United Kingdom","United States","Canada","Australia","New Zealand","Ireland","United Arab Emirates","Saudi Arabia","Norway","Germany","Other country (worldwide)"];
 const COURSES=["Noorani Qaida (Reading Foundation)","Nazira (Quran Recitation)","Hifz-ul-Quran (Memorization)","Not sure yet"];
-["f","m"].forEach(p=>{
-  $("#"+p+"-country").innerHTML=COUNTRIES.map(c=>"<option>"+c+"</option>").join("");
-  $("#"+p+"-course").innerHTML=COURSES.map(c=>"<option>"+c+"</option>").join("");
+["f","m","g"].forEach(p=>{
+  const co=$("#"+p+"-country"),cr=$("#"+p+"-course");
+  if(!co||!cr)return;
+  co.innerHTML=COUNTRIES.map(c=>"<option>"+c+"</option>").join("");
+  cr.innerHTML=COURSES.map(c=>"<option>"+c+"</option>").join("");
+});
+$("#guideBookCancel").onclick=()=>guideHideBookForm();
+$("#guideBookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(!$("#g-name").value.trim())return;
+  open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg("g")),"_blank");
+  guideAppend("bot","WhatsApp should be open — tap <b>Send</b> there and we'll reply to arrange your trial (Zoom or Google Meet). See you in class!");
+  guideHideBookForm();
+  guideRenderChips(GUIDE_TOPICS.menu.chips);
 });
 
 /* nav */
