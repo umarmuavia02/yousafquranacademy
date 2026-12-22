@@ -654,7 +654,11 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 /* ===== EDIT THESE LINES ===== */
 const WHATSAPP = "923184526131";                 // your number, country code first, no + or spaces
 const EMAIL    = "info@yousufquranacademy.com";  // your Cloudflare-routed email
-const GUIDE_LLM_URL = "https://chat.yousufquranacademy.com";
+const GUIDE_LLM_URLS = [
+  "https://chat.yousufquranacademy.com",
+  "https://yousafquranacademy-chat.umaryousaf123456.workers.dev",
+];
+const GUIDE_LLM_URL = GUIDE_LLM_URLS[0];
 /* ============================ */
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -902,17 +906,16 @@ function guideReplyKbAsync(q,thinking){
 async function guideFetchChat(payload){
   const opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),mode:"cors",credentials:"omit"};
   let lastErr;
-  for(let attempt=0;attempt<2;attempt++){
+  for(const base of GUIDE_LLM_URLS){
     const ctrl=new AbortController();
-    const tid=setTimeout(()=>ctrl.abort(),16000);
+    const tid=setTimeout(()=>ctrl.abort(),10000);
     try{
-      const res=await fetch(GUIDE_LLM_URL,{...opts,signal:ctrl.signal});
+      const res=await fetch(base,{...opts,signal:ctrl.signal});
       clearTimeout(tid);
       return res;
     }catch(e){
       clearTimeout(tid);
       lastErr=e;
-      if(attempt<1)await new Promise(r=>setTimeout(r,500));
     }
   }
   throw lastErr;

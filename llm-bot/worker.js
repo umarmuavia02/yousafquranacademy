@@ -10,12 +10,13 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 /** Override with GEMINI_MODEL secret if Google renames models again. */
-const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 const FALLBACK_GEMINI_MODELS = [
-  "gemini-3.8-flash",
-  "gemini-1.5-flash",
-  "gemini-1.5-flash-lite",
+  "gemini-3.5-flash",
+  "gemini-2.0-flash-lite",
+  "gemini-flash-latest",
 ];
+const GEMINI_FETCH_MS = 22000;
 
 function corsHeaders(origin) {
   const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : ALLOWED_ORIGINS.values().next().value;
@@ -53,23 +54,34 @@ function toGeminiContents(history, message) {
 
 async function geminiGenerate(apiKey, model, history, message) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-  const apiRes = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": apiKey,
-    },
-    body: JSON.stringify({
-      systemInstruction: {
-        parts: [{ text: SYSTEM_INSTRUCTIONS + ACADEMY_KNOWLEDGE }],
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), GEMINI_FETCH_MS);
+  let apiRes;
+  try {
+    apiRes = await fetch(url, {
+      method: "POST",
+      signal: ctrl.signal,
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey,
       },
-      contents: toGeminiContents(history, message),
-      generationConfig: {
-        temperature: 0.25,
-        maxOutputTokens: 512,
-      },
-    }),
-  });
+      body: JSON.stringify({
+        systemInstruction: {
+          parts: [{ text: SYSTEM_INSTRUCTIONS + ACADEMY_KNOWLEDGE }],
+        },
+        contents: toGeminiContents(history, message),
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 512,
+        },
+      }),
+    });
+  } catch (e) {
+    clearTimeout(tid);
+    const msg = e instanceof Error ? e.message : String(e);
+    return { ok: false, status: 504, detail: msg, model };
+  }
+  clearTimeout(tid);
   const errText = apiRes.ok ? "" : await apiRes.text();
   if (!apiRes.ok) {
     return { ok: false, status: apiRes.status, detail: errText.slice(0, 400), model };
@@ -100,7 +112,8 @@ async function askGemini(env, history, message) {
       r.status === 404 ||
       r.status === 503 ||
       r.status === 429 ||
-      /no longer available|not found|UNAVAILABLE|high demand|rate limit|overloaded/i.test(lastDetail);
+      r.status === 504 ||
+      /no longer available|not found|UNAVAILABLE|high demand|rate limit|overloaded|aborted/i.test(lastDetail);
     if (!tryNext) {
       return { error: "LLM request failed", detail: lastDetail, status: 502 };
     }
