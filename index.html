@@ -239,38 +239,42 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
 
 /* GUIDE CHAT */
 .guide-wrap{position:fixed;right:20px;bottom:92px;z-index:62;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Inter,system-ui,sans-serif}
-.guide-panel{display:none;flex-direction:column;width:min(360px,calc(100vw - 28px));max-height:min(520px,calc(100dvh - 160px));background:#fffaf0;border:3px solid var(--gold);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.28);overflow:hidden}
+.guide-wrap.guide-open{z-index:85}
+.guide-panel{display:none;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(min(560px,82dvh),calc(100dvh - 100px));min-height:300px;background:#fffaf0;border:3px solid var(--gold);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.32);overflow:hidden}
 .guide-panel.open{display:flex;animation:mUp .35s}
-.guide-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
-.guide-head b{font-family:'Cormorant Garamond',serif;font-size:1.25rem}
-.guide-head small{display:block;font-size:.72rem;color:#cfe0d7;font-weight:400;margin-top:2px}
+.guide-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:linear-gradient(135deg,var(--green),var(--green2));color:#fff}
+.guide-head b{font-family:'Cormorant Garamond',serif;font-size:1.15rem}
 .guide-close{width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;flex:none}
 .guide-close:hover{background:rgba(255,255,255,.28)}
-.guide-msgs{flex:1;overflow-y:auto;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#fff 0%,#fffaf0 100%)}
-.guide-msg{max-width:92%;padding:10px 13px;border-radius:14px;font-size:.9rem;line-height:1.5;color:var(--ink)}
-.guide-msg.bot{align-self:flex-start;background:#fff;border:1px solid #efe6cf;border-bottom-left-radius:4px}
+.guide-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 8px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch;background:#fff}
+.guide-msg{max-width:92%;padding:9px 12px;border-radius:14px;font-size:.86rem;line-height:1.45;color:var(--ink)}
+.guide-msg.bot{align-self:flex-start;background:#fffaf0;border:1px solid #efe6cf;border-bottom-left-radius:4px}
 .guide-msg.user{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:4px}
-.guide-compose{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #efe6cf;background:#fff;border-bottom:1px solid #efe6cf}
-.guide-compose input{flex:1;min-width:0;padding:11px 14px;border:1.5px solid #e2d3a2;border-radius:999px;font:inherit;font-size:.9rem;background:#fff}
-.guide-compose input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.guide-compose button{padding:11px 16px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-weight:600;font-size:.88rem;cursor:pointer;flex:none}
-.guide-compose button:hover{background:var(--green2)}
-.guide-compose button:disabled{opacity:.55;cursor:not-allowed}
-.guide-typing{align-self:flex-start;font-size:.82rem;color:var(--muted);padding:0 4px}
-.guide-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:#fffaf0}
-.guide-chips button{padding:8px 12px;border-radius:999px;border:1.5px solid #d4c08a;background:#fff;color:var(--green);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:.2s}
+.guide-foot{flex:none;display:flex;flex-direction:column;background:#fffaf0;border-top:1px solid #efe6cf;max-height:52%;min-height:0}
+.guide-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 4px;max-height:88px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.guide-chips:empty{display:none;padding:0}
+.guide-chips button{padding:6px 10px;border-radius:999px;border:1.5px solid #d4c08a;background:#fff;color:var(--green);font:inherit;font-size:.75rem;font-weight:600;cursor:pointer}
 .guide-chips button:hover{border-color:var(--gold);background:#fffdf5}
-.guide-book{display:none;flex-direction:column;gap:8px;padding:12px 14px;border-top:1px solid #efe6cf;background:#fff;border-bottom:1px solid #efe6cf;max-height:min(42vh,280px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.guide-compose{display:flex;gap:8px;padding:8px 10px 10px;background:#fff}
+.guide-compose input{flex:1;min-width:0;padding:10px 14px;border:1.5px solid #e2d3a2;border-radius:999px;font:inherit;font-size:16px;background:#fff}
+.guide-compose input:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+.guide-compose button{padding:10px 16px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;flex:none}
+.guide-compose button:hover{background:var(--green2)}
+.guide-typing{align-self:flex-start;font-size:.82rem;color:var(--muted);padding:0 4px}
+.guide-book{display:none;flex-direction:column;gap:6px;padding:10px 12px 12px;background:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
 .guide-book.open{display:flex}
-.guide-book h4{font-size:.88rem;font-weight:600;color:var(--green);margin:0 0 4px}
-.guide-book p{font-size:.78rem;color:var(--muted);margin:0 0 6px}
-.guide-book label{font-size:.72rem;font-weight:600;color:var(--green);display:block;margin-bottom:3px}
-.guide-book input,.guide-book select{width:100%;padding:9px 11px;border:1.5px solid #e2d3a2;border-radius:9px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
-.guide-book input:focus,.guide-book select:focus{outline:2px solid var(--gold);border-color:var(--gold)}
-.guide-book .g-actions{display:flex;gap:8px;margin-top:6px}
-.guide-book .g-actions button{flex:1;padding:10px 12px;border-radius:999px;font:inherit;font-weight:600;font-size:.85rem;cursor:pointer;border:0}
+.guide-book h4{font-size:.85rem;font-weight:600;color:var(--green);margin:0}
+.guide-book p{font-size:.74rem;color:var(--muted);margin:0 0 4px;line-height:1.35}
+.guide-book label{font-size:.7rem;font-weight:600;color:var(--green);display:block;margin-bottom:2px}
+.guide-book input,.guide-book select{width:100%;padding:8px 10px;border:1.5px solid #e2d3a2;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.guide-book .g-actions{display:flex;gap:8px;margin-top:4px;flex:none}
+.guide-book .g-actions button{flex:1;padding:10px 10px;border-radius:999px;font:inherit;font-weight:600;font-size:.82rem;cursor:pointer;border:0}
 .guide-book .g-send{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a2108}
 .guide-book .g-cancel{background:#eee;color:var(--muted)}
+.guide-panel.booking .guide-compose,.guide-panel.booking .guide-chips{display:none}
+.guide-panel.booking .guide-foot{flex:1;max-height:none;min-height:0;display:flex;flex-direction:column}
+.guide-panel.booking .guide-msgs{flex:0 1 auto;max-height:32%;min-height:72px}
+.guide-panel.booking .guide-book{flex:1}
 .guide-btn-wrap{position:relative;display:flex;align-items:center;justify-content:center}
 .guide-btn{width:56px;height:56px;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(135deg,var(--green2),var(--green));color:#fff;box-shadow:0 8px 22px rgba(11,61,46,.45);display:grid;place-items:center;font-size:1.55rem;line-height:1;transition:.25s}
 .guide-btn:hover,.guide-btn:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,61,46,.5);outline:none}
@@ -340,9 +344,12 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
   form{border-width:3px}
   input,select{font-size:16px}
   .wa{width:54px;height:54px;right:14px;bottom:14px}
-  .guide-wrap{right:14px;bottom:78px}
+  .guide-wrap{right:14px;bottom:78px;left:auto;align-items:flex-end}
+  .guide-wrap.guide-open{right:0;bottom:0;left:0;align-items:stretch;padding:0}
+  .guide-wrap.guide-open .guide-btn-wrap{position:fixed;right:14px;bottom:14px;z-index:2}
   .guide-btn{width:52px;height:52px;font-size:1.4rem}
-  .guide-panel{width:calc(100vw - 28px);max-height:min(70dvh,calc(100dvh - 120px))}
+  .guide-wrap.guide-open .guide-panel.open{width:100%;max-width:100%;height:min(88dvh,100%);min-height:0;border-radius:20px 20px 0 0;border-left:0;border-right:0;margin-top:auto;box-shadow:0 -8px 40px rgba(0,0,0,.25)}
+  .guide-panel.booking .guide-msgs{max-height:26%}
   .modal{align-items:flex-end;justify-content:stretch;padding:0;overflow-y:auto}
   .m-card{display:block;width:100%;max-width:none;max-height:92dvh;margin-top:auto;border-width:0;border-top:4px solid var(--gold);border-radius:20px 20px 0 0;overflow-y:auto;-webkit-overflow-scrolling:touch}
   .m-side{display:none}
@@ -586,27 +593,29 @@ footer{background:#051f17;color:#9fbcaf;padding:40px 0 24px;font-size:.9rem}
       <button type="button" class="guide-close" id="guideClose" aria-label="Close guide">×</button>
     </div>
     <div class="guide-msgs" id="guideMsgs" aria-live="polite"></div>
-    <form class="guide-book" id="guideBookForm">
-      <h4>Book your free trial</h4>
-      <p>We'll open WhatsApp with your details — tap Send there to confirm.</p>
-      <label for="g-name">Your name</label>
-      <input id="g-name" required autocomplete="name" placeholder="e.g. Fatima Khan">
-      <label for="g-country">Country</label>
-      <select id="g-country"></select>
-      <label for="g-course">Course</label>
-      <select id="g-course"></select>
-      <label for="g-time">Preferred time (optional)</label>
-      <input id="g-time" placeholder="e.g. weekends, evenings">
-      <div class="g-actions">
-        <button type="button" class="g-cancel" id="guideBookCancel">Cancel</button>
-        <button type="submit" class="g-send">Send on WhatsApp →</button>
-      </div>
-    </form>
-    <form class="guide-compose" id="guideForm">
-      <input id="guideInput" type="text" maxlength="500" autocomplete="off" placeholder="Ask about courses, trial, pricing…" aria-label="Your message">
-      <button type="submit" id="guideSend">Send</button>
-    </form>
-    <div class="guide-chips" id="guideChips"></div>
+    <div class="guide-foot">
+      <div class="guide-chips" id="guideChips"></div>
+      <form class="guide-book" id="guideBookForm">
+        <h4>Book your free trial</h4>
+        <p>Opens WhatsApp with your details — tap Send there.</p>
+        <label for="g-name">Your name</label>
+        <input id="g-name" required autocomplete="name" placeholder="Your name">
+        <label for="g-country">Country</label>
+        <select id="g-country"></select>
+        <label for="g-course">Course</label>
+        <select id="g-course"></select>
+        <label for="g-time">Preferred time (optional)</label>
+        <input id="g-time" placeholder="e.g. weekends, evenings">
+        <div class="g-actions">
+          <button type="button" class="g-cancel" id="guideBookCancel">Back to chat</button>
+          <button type="submit" class="g-send">WhatsApp →</button>
+        </div>
+      </form>
+      <form class="guide-compose" id="guideForm">
+        <input id="guideInput" type="text" maxlength="500" autocomplete="off" placeholder="Type your question…" aria-label="Your message">
+        <button type="submit" id="guideSend">Send</button>
+      </form>
+    </div>
   </div>
   <div class="guide-btn-wrap" id="guideBtnWrap">
     <span class="guide-tip" id="guideTip" role="status" aria-live="polite"><b><button type="button" class="guide-tip-x" id="guideTipClose" aria-label="Dismiss">×</button>Questions? Chat with our academy assistant</b></span>
@@ -658,7 +667,7 @@ $("#waFloat").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assala
 const guidePanel=$("#guidePanel"), guideMsgs=$("#guideMsgs"), guideChips=$("#guideChips"), guideToggle=$("#guideToggle");
 const GUIDE_WA=()=>"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("Assalamu alaikum, I have a question about online Quran classes.");
 const GUIDE_TOPICS={
-  menu:{text:"Assalamu alaikum! I'm the assistant for <b>Yousuf Quran Academy</b>. Ask about courses, ages, pricing, or book a free trial using the form in this chat.",chips:[
+  menu:{text:"Assalamu alaikum! Ask about courses, pricing, or tap <b>Book a free trial</b> below.",chips:[
     {label:"Book a free trial",action:"guidebook"},
     {label:"Which course fits me?",pick:"courses"},
     {label:"Pricing & plans",pick:"pricing"},
@@ -714,12 +723,14 @@ function guideRenderChips(chips){
   });
 }
 function guideShowBookForm(){
-  const f=$("#guideBookForm");
-  f.classList.add("open");
+  guidePanel.classList.add("booking");
+  $("#guideBookForm").classList.add("open");
   setTimeout(()=>{try{$("#g-name").focus({preventScroll:true})}catch(e){}},80);
-  guideMsgs.scrollTop=guideMsgs.scrollHeight;
 }
-function guideHideBookForm(){const f=$("#guideBookForm");f.classList.remove("open");f.reset()}
+function guideHideBookForm(){
+  guidePanel.classList.remove("booking");
+  const f=$("#guideBookForm");f.classList.remove("open");f.reset();
+}
 function guideMaybeBookIntent(q){
   const n=q.toLowerCase();
   return(/\b(book|booking|schedule|sign\s*up|register)\b/.test(n)&&/\b(trial|class|free)\b/.test(n))||/\b(i want|i'd like|yes).{0,30}(trial|book)/i.test(q);
@@ -750,6 +761,7 @@ function guidePick(c){
 function guideTipDismiss(){const w=$("#guideBtnWrap");w.classList.remove("tip-show");w.classList.add("tip-off");try{localStorage.setItem("guideTipDismissed","1")}catch(e){}}
 function guideTipInit(){const w=$("#guideBtnWrap");try{if(localStorage.getItem("guideTipDismissed")){w.classList.add("tip-off");return}}catch(e){}w.classList.add("tip-show")}
 function guideOpen(){
+  $("#guideWrap").classList.add("guide-open");
   guidePanel.classList.add("open");
   guidePanel.setAttribute("aria-hidden","false");
   guideToggle.setAttribute("aria-expanded","true");
@@ -762,6 +774,8 @@ function guideOpen(){
   setTimeout(()=>$("#guideInput").focus({preventScroll:true}),120);
 }
 function guideCloseFn(){
+  $("#guideWrap").classList.remove("guide-open");
+  guideHideBookForm();
   guidePanel.classList.remove("open");
   guidePanel.setAttribute("aria-hidden","true");
   guideToggle.setAttribute("aria-expanded","false");
