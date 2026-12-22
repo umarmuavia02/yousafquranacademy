@@ -902,13 +902,17 @@ function guideReplyKbAsync(q,thinking){
 async function guideFetchChat(payload){
   const opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),mode:"cors",credentials:"omit"};
   let lastErr;
-  for(let attempt=0;attempt<3;attempt++){
+  for(let attempt=0;attempt<2;attempt++){
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),16000);
     try{
-      const res=await fetch(GUIDE_LLM_URL,opts);
+      const res=await fetch(GUIDE_LLM_URL,{...opts,signal:ctrl.signal});
+      clearTimeout(tid);
       return res;
     }catch(e){
+      clearTimeout(tid);
       lastErr=e;
-      if(attempt<2)await new Promise(r=>setTimeout(r,600*(attempt+1)));
+      if(attempt<1)await new Promise(r=>setTimeout(r,500));
     }
   }
   throw lastErr;
