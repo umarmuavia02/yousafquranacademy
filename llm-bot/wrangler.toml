@@ -2,10 +2,10 @@ name = "yousafquranacademy-chat"
 main = "worker.js"
 compatibility_date = "2024-11-01"
 
-# Set secrets (do not commit keys):
-#   npx wrangler secret put OPENAI_API_KEY
+# Secrets (never commit):
+#   npx wrangler secret put GEMINI_API_KEY
 # Optional:
-#   npx wrangler secret put OPENAI_MODEL   # default gpt-4o-mini
+#   npx wrangler secret put GEMINI_MODEL   # default gemini-2.5-flash
 
 [vars]
-# OPENAI_MODEL = "gpt-4o-mini"
+# GEMINI_MODEL = "gemini-2.5-flash"

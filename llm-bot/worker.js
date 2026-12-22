@@ -9,6 +9,14 @@ const ALLOWED_ORIGINS = new Set([
   "http://127.0.0.1:8765",
 ]);
 
+/** Override with GEMINI_MODEL secret if Google renames models again. */
+const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+const FALLBACK_GEMINI_MODELS = [
+  "gemini-3.8-flash",
+  "gemini-1.5-flash",
+  "gemini-1.5-flash-lite",
+];
+
 function corsHeaders(origin) {
   const allow = origin && ALLOWED_ORIGINS.has(origin) ? origin : ALLOWED_ORIGINS.values().next().value;
   return {
@@ -34,6 +42,73 @@ function sanitizeHistory(history) {
     .map((m) => ({ role: m.role, content: m.content.slice(0, 2000) }));
 }
 
+function toGeminiContents(history, message) {
+  const contents = history.map((m) => ({
+    role: m.role === "assistant" ? "model" : "user",
+    parts: [{ text: m.content }],
+  }));
+  contents.push({ role: "user", parts: [{ text: message }] });
+  return contents;
+}
+
+async function geminiGenerate(apiKey, model, history, message) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+  const apiRes = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: SYSTEM_INSTRUCTIONS + ACADEMY_KNOWLEDGE }],
+      },
+      contents: toGeminiContents(history, message),
+      generationConfig: {
+        temperature: 0.25,
+        maxOutputTokens: 512,
+      },
+    }),
+  });
+  const errText = apiRes.ok ? "" : await apiRes.text();
+  if (!apiRes.ok) {
+    return { ok: false, status: apiRes.status, detail: errText.slice(0, 400), model };
+  }
+  const data = await apiRes.json();
+  const reply = data.candidates?.[0]?.content?.parts?.map((p) => p.text).join("").trim();
+  if (!reply) {
+    const block = data.candidates?.[0]?.finishReason || "no_text";
+    return { ok: false, status: 502, detail: String(block), model };
+  }
+  return { ok: true, reply, model };
+}
+
+async function askGemini(env, history, message) {
+  const apiKey = env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return { error: "Server missing GEMINI_API_KEY", status: 503 };
+  }
+
+  const models = [...new Set([env.GEMINI_MODEL, DEFAULT_GEMINI_MODEL, ...FALLBACK_GEMINI_MODELS].filter(Boolean))];
+  let lastDetail = "";
+
+  for (const model of models) {
+    const r = await geminiGenerate(apiKey, model, history, message);
+    if (r.ok) return { reply: r.reply, model: r.model };
+    lastDetail = r.detail || "";
+    const tryNext =
+      r.status === 404 ||
+      r.status === 503 ||
+      r.status === 429 ||
+      /no longer available|not found|UNAVAILABLE|high demand|rate limit|overloaded/i.test(lastDetail);
+    if (!tryNext) {
+      return { error: "LLM request failed", detail: lastDetail, status: 502 };
+    }
+  }
+
+  return { error: "LLM request failed", detail: lastDetail || "No Gemini model available", status: 502 };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -44,10 +119,6 @@ export default {
 
     if (request.method !== "POST") {
       return json({ error: "POST only" }, 405, origin);
-    }
-
-    if (!env.OPENAI_API_KEY) {
-      return json({ error: "Server missing OPENAI_API_KEY" }, 503, origin);
     }
 
     let body;
@@ -63,37 +134,16 @@ export default {
     }
 
     const history = sanitizeHistory(body.history);
-    const model = env.OPENAI_MODEL || "gpt-4o-mini";
+    const result = await askGemini(env, history, message);
 
-    const apiRes = await fetch("https://api.openai.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${env.OPENAI_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model,
-        temperature: 0.25,
-        max_tokens: 500,
-        messages: [
-          { role: "system", content: SYSTEM_INSTRUCTIONS + ACADEMY_KNOWLEDGE },
-          ...history,
-          { role: "user", content: message },
-        ],
-      }),
-    });
-
-    if (!apiRes.ok) {
-      const errText = await apiRes.text();
-      return json({ error: "LLM request failed", detail: errText.slice(0, 200) }, 502, origin);
+    if (result.error) {
+      return json(
+        { error: result.error, detail: result.detail },
+        result.status || 502,
+        origin,
+      );
     }
 
-    const data = await apiRes.json();
-    const reply = data.choices?.[0]?.message?.content?.trim();
-    if (!reply) {
-      return json({ error: "Empty model response" }, 502, origin);
-    }
-
-    return json({ reply, model }, 200, origin);
+    return json({ reply: result.reply, model: result.model }, 200, origin);
   },
 };
